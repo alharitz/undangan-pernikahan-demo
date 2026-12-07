@@ -1,0 +1,6 @@
+{
+  "name": "Putri & Teddy — Wedding Invitation",
+  "description": "Interactive wedding invitation for Putri & Teddy on December 12, 2026 at Aldevco Octagon Building, Jakarta Selatan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

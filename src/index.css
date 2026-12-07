@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #4A0407;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #6B1D16;
+  --color-on-primary-container: #FFFFFF;
+  --color-secondary: #33372C;
+  --color-on-secondary: #FFFFFF;
+  --color-tertiary: #5F5F54;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #D7D7D2;
+  --color-on-tertiary-container: #1C1C13;
+  --color-surface: #F9F7F1;
+  --color-on-surface: #1B1C19;
+  --color-surface-variant: #E4E2DD;
+  --color-on-surface-variant: #474743;
+  --color-outline: #777772;
+  --color-accent: #D4AF37;
+
+  --font-display: "Great Vibes", cursive, serif;
+  --font-headline: "Great Vibes", cursive, serif;
+  --font-title: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Cormorant Garamond", Georgia, serif;
+  --font-label: "PT Sans", sans-serif;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 20px;
+
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 56px;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 40px;
+  --text-headline-lg: 40px;
+  --text-headline-lg--line-height: 48px;
+  --text-headline-lg-mobile: 32px;
+  --text-headline-lg-mobile--line-height: 40px;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-title-md: 18px;
+  --text-title-md--line-height: 26px;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+
+  --transition-duration-state-change: 150ms;
+  --transition-timing-function-state-change: ease-out;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-2.5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(2.5deg) translateY(-4px);
+  }
+}
+
+@keyframes floatPetal {
+  0% {
+    transform: translateY(-20px) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(420px) translateX(28px) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(4deg);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15) rotate(20deg);
+  }
+}
+
+@keyframes filmKenBurns {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.06) translateY(-6px);
+  }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 28s linear infinite;
+}
+
+.animate-vinyl-spin {
+  animation: slowSpin 6s linear infinite;
+}
+
+.animate-sway {
+  animation: gentleSway 6s ease-in-out infinite;
+}
+
+.animate-sway-delayed {
+  animation: gentleSway 7.5s ease-in-out 1.2s infinite;
+}
+
+.animate-petal-1 {
+  animation: floatPetal 10s linear infinite;
+}
+
+.animate-petal-2 {
+  animation: floatPetal 13s linear 3s infinite;
+}
+
+.animate-petal-3 {
+  animation: floatPetal 11s linear 6s infinite;
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqPulse 0.9s ease-in-out infinite;
+}
+
+.eq-bar-2 {
+  animation-delay: 0.25s;
+}
+
+.eq-bar-3 {
+  animation-delay: 0.5s;
+}
+
+.paused-anim {
+  animation-play-state: paused !important;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.animate-twinkle-delayed {
+  animation: twinkle 4.4s ease-in-out 1.4s infinite;
+}
+
+.animate-ribbon {
+  animation: marqueeLeft 26s linear infinite;
+}
+
+.animate-ken-burns {
+  animation: filmKenBurns 18s ease-in-out infinite;
+}
+
+/* Mosaic & Heritage Pattern Overlays */
+.bg-mosaic-burgundy {
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(212, 175, 55, 0.14) 2px, transparent 2.5px),
+    radial-gradient(circle at 75% 75%, rgba(249, 247, 241, 0.09) 2px, transparent 2.5px),
+    linear-gradient(45deg, rgba(212, 175, 55, 0.06) 25%, transparent 25%, transparent 75%, rgba(212, 175, 55, 0.06) 75%),
+    linear-gradient(-45deg, rgba(212, 175, 55, 0.06) 25%, transparent 25%, transparent 75%, rgba(212, 175, 55, 0.06) 75%);
+  background-size: 40px 40px;
+}
+
+.bg-mosaic-olive {
+  background-image:
+    repeating-linear-gradient(60deg, rgba(249, 247, 241, 0.05) 0px, rgba(249, 247, 241, 0.05) 1px, transparent 1px, transparent 22px),
+    repeating-linear-gradient(-60deg, rgba(212, 175, 55, 0.06) 0px, rgba(212, 175, 55, 0.06) 1px, transparent 1px, transparent 22px);
+}
+
+.bg-mosaic-ivory {
+  background-image:
+    radial-gradient(rgba(74, 4, 7, 0.07) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(212, 175, 55, 0.1) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.bg-mosaic-tile-band {
+  background-color: #4A0407;
+  background-image:
+    linear-gradient(135deg, rgba(212, 175, 55, 0.45) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(249, 247, 241, 0.25) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(58, 70, 51, 0.55) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(212, 175, 55, 0.3) 25%, #4A0407 25%);
+  background-position: 12px 0, 12px 0, 0 0, 0 0;
+  background-size: 24px 24px;
+  background-repeat: repeat;
+}
+
+/* Scroll reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.2, 0, 0, 1), transform 0.65s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card Deck 3D Stack */
+.deck-card {
+  transition: transform 0.45s cubic-bezier(0.2, 0, 0, 1), opacity 0.45s cubic-bezier(0.2, 0, 0, 1);
+  transform-origin: center bottom;
+  touch-action: pan-y;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slow-spin,
+  .animate-vinyl-spin,
+  .animate-sway,
+  .animate-sway-delayed,
+  .animate-petal-1,
+  .animate-petal-2,
+  .animate-petal-3,
+  .animate-float-slow,
+  .animate-twinkle,
+  .animate-twinkle-delayed,
+  .animate-ribbon,
+  .animate-ken-burns,
+  .eq-bar {
+    animation: none !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+}

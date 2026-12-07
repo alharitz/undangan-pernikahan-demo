@@ -1,0 +1,1251 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Putri &amp; Teddy — Wedding Invitation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="897ae8a0caf87694===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4A0407',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#6B1D16',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#33372C',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#5F5F54',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#D7D7D2',
+        'on-tertiary-container': '#1C1C13',
+        'surface': '#F9F7F1',
+        'on-surface': '#1B1C19',
+        'surface-variant': '#E4E2DD',
+        'on-surface-variant': '#474743',
+        'outline': '#777772',
+        'accent': '#D4AF37',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Great Vibes"', 'sans-serif'],
+        'headline': ['"Great Vibes"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Cormorant Garamond"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.75px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '350ms',
+        'ambient-sway': '6000ms',
+        'deck-shuffle': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'ambient-sway': '0ms',
+        'deck-shuffle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'ambient-sway': 'ease-in-out',
+        'deck-shuffle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&amp;family=Great+Vibes&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-2.5deg) translateY(0px); }
+      50% { transform: rotate(2.5deg) translateY(-4px); }
+    }
+    @keyframes floatPetal {
+      0% { transform: translateY(-20px) translateX(0px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(420px) translateX(28px) rotate(220deg); opacity: 0; }
+    }
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    @keyframes marqueeUp {
+      0% { transform: translateY(0%); }
+      100% { transform: translateY(-50%); }
+    }
+
+    .animate-slow-spin { animation: slowSpin 28s linear infinite; }
+    .animate-vinyl-spin { animation: slowSpin 6s linear infinite; }
+    .animate-sway { animation: gentleSway 6s ease-in-out infinite; }
+    .animate-sway-delayed { animation: gentleSway 7.5s ease-in-out 1.2s infinite; }
+    .animate-petal-1 { animation: floatPetal 10s linear infinite; }
+    .animate-petal-2 { animation: floatPetal 13s linear 3s infinite; }
+    .animate-petal-3 { animation: floatPetal 11s linear 6s infinite; }
+    .eq-bar { transform-origin: bottom; animation: eqPulse 0.9s ease-in-out infinite; }
+    .eq-bar-2 { animation-delay: 0.25s; }
+    .eq-bar-3 { animation-delay: 0.5s; }
+    .paused-anim { animation-play-state: paused !important; }
+
+    @keyframes marqueeUp {
+      0% { transform: translateY(0%); }
+      100% { transform: translateY(-50%); }
+    }
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(4deg); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85) rotate(0deg); }
+      50% { opacity: 0.9; transform: scale(1.15) rotate(20deg); }
+    }
+    .animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
+    .animate-twinkle { animation: twinkle 3.6s ease-in-out infinite; }
+    .animate-twinkle-delayed { animation: twinkle 4.4s ease-in-out 1.4s infinite; }
+    .animate-ribbon { animation: marqueeLeft 26s linear infinite; }
+
+    /* Pure CSS/SVG Mosaic & Heritage Pattern Overlays */
+    .bg-mosaic-burgundy {
+      background-image:
+        radial-gradient(circle at 25% 25%, rgba(212, 175, 55, 0.14) 2px, transparent 2.5px),
+        radial-gradient(circle at 75% 75%, rgba(249, 247, 241, 0.09) 2px, transparent 2.5px),
+        linear-gradient(45deg, rgba(212, 175, 55, 0.06) 25%, transparent 25%, transparent 75%, rgba(212, 175, 55, 0.06) 75%),
+        linear-gradient(-45deg, rgba(212, 175, 55, 0.06) 25%, transparent 25%, transparent 75%, rgba(212, 175, 55, 0.06) 75%);
+      background-size: 40px 40px;
+    }
+    .bg-mosaic-olive {
+      background-image:
+        repeating-linear-gradient(60deg, rgba(249, 247, 241, 0.05) 0px, rgba(249, 247, 241, 0.05) 1px, transparent 1px, transparent 22px),
+        repeating-linear-gradient(-60deg, rgba(212, 175, 55, 0.06) 0px, rgba(212, 175, 55, 0.06) 1px, transparent 1px, transparent 22px);
+    }
+    .bg-mosaic-ivory {
+      background-image:
+        radial-gradient(rgba(74, 4, 7, 0.07) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(212, 175, 55, 0.1) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+    .bg-mosaic-tile-band {
+      background-color: #4A0407;
+      background-image:
+        linear-gradient(135deg, rgba(212, 175, 55, 0.45) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(249, 247, 241, 0.25) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(58, 70, 51, 0.55) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(212, 175, 55, 0.3) 25%, #4A0407 25%);
+      background-position: 12px 0, 12px 0, 0 0, 0 0;
+      background-size: 24px 24px;
+      background-repeat: repeat;
+    }
+
+    /* Scroll reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.2, 0, 0, 1), transform 0.65s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Card Deck 3D Stack */
+    .deck-card {
+      transition: transform 0.45s cubic-bezier(0.2, 0, 0, 1), opacity 0.45s cubic-bezier(0.2, 0, 0, 1);
+      transform-origin: center bottom;
+      touch-action: pan-y;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-slow-spin, .animate-vinyl-spin, .animate-sway, .animate-sway-delayed,
+      .animate-petal-1, .animate-petal-2, .animate-petal-3, .animate-float-slow,
+      .animate-twinkle, .animate-twinkle-delayed, .animate-ribbon, .eq-bar, .marquee-track {
+        animation: none !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <!-- Reusable SVG Ornament Sprites -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <g id="floral-cluster">
+        <g fill="#4F6344" fill-opacity="0.75">
+          <ellipse cx="30" cy="42" rx="18" ry="6" transform="rotate(-35 30 42)"></ellipse>
+          <ellipse cx="52" cy="28" rx="16" ry="5" transform="rotate(20 52 28)"></ellipse>
+          <ellipse cx="24" cy="70" rx="14" ry="5" transform="rotate(-12 24 70)"></ellipse>
+          <ellipse cx="66" cy="58" rx="15" ry="4.5" transform="rotate(42 66 58)"></ellipse>
+        </g>
+        <g transform="translate(46, 52)">
+          <circle cx="0" cy="-11" r="8.5" fill="#7D2B28"></circle>
+          <circle cx="-10" cy="0" r="7.5" fill="#6B1D16"></circle>
+          <circle cx="10" cy="0" r="7.5" fill="#6B1D16"></circle>
+          <circle cx="0" cy="9" r="7.5" fill="#5F1414"></circle>
+          <circle cx="0" cy="0" r="4" fill="#D4AF37"></circle>
+        </g>
+        <g transform="translate(26, 30) scale(0.65)">
+          <circle cx="0" cy="-11" r="8.5" fill="#6B1D16"></circle>
+          <circle cx="-10" cy="0" r="7.5" fill="#5F1414"></circle>
+          <circle cx="10" cy="0" r="7.5" fill="#5F1414"></circle>
+          <circle cx="0" cy="9" r="7.5" fill="#4A0407"></circle>
+          <circle cx="0" cy="0" r="4" fill="#F9F7F1"></circle>
+        </g>
+      </g>
+      <g id="gold-sparkle">
+        <path d="M12,0 L14.8,9.2 L24,12 L14.8,14.8 L12,24 L9.2,14.8 L0,12 L9.2,9.2 Z" fill="#D4AF37"></path>
+      </g>
+      <g id="corner-filigree">
+        <path d="M4,44 L4,4 L44,4" fill="none" stroke="#D4AF37" stroke-width="2"></path>
+        <path d="M10,36 L10,10 L36,10" fill="none" stroke="#D4AF37" stroke-width="1" stroke-dasharray="3 3"></path>
+        <circle cx="10" cy="10" r="3" fill="#D4AF37"></circle>
+      </g>
+      <!-- Calligraphic Ribbon / Swash Flourish -->
+      <g id="calligraphy-flourish">
+        <path d="M8,16 C36,4 58,28 88,16 C104,10 112,6 120,16 C128,6 136,10 152,16 C182,28 204,4 232,16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+        <path d="M32,18 C52,26 68,8 92,16" fill="none" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.7" stroke-linecap="round"></path>
+        <path d="M208,18 C188,26 172,8 148,16" fill="none" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.7" stroke-linecap="round"></path>
+        <circle cx="120" cy="16" r="3" fill="currentColor"></circle>
+        <circle cx="108" cy="12" r="1.5" fill="currentColor"></circle>
+        <circle cx="132" cy="12" r="1.5" fill="currentColor"></circle>
+      </g>
+      <!-- Calligraphic Sacred Opening Crest -->
+      <g id="calligraphy-crest">
+        <path d="M20,34 C45,10 75,44 100,24 C115,12 125,38 140,24 C155,10 175,38 200,24 C215,16 225,28 240,20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+        <path d="M56,14 C64,8 74,8 82,14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+        <path d="M158,14 C166,8 176,8 184,14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+        <circle cx="120" cy="10" r="2" fill="currentColor"></circle>
+        <circle cx="113" cy="14" r="1.5" fill="currentColor"></circle>
+        <circle cx="127" cy="14" r="1.5" fill="currentColor"></circle>
+        <circle cx="70" cy="34" r="1.8" fill="currentColor"></circle>
+        <circle cx="170" cy="34" r="1.8" fill="currentColor"></circle>
+      </g>
+      <!-- 8-Fold Geometric Mosaic Star Rosette -->
+      <g id="mosaic-star-rosette">
+        <rect x="24" y="24" width="72" height="72" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
+        <rect x="24" y="24" width="72" height="72" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(45 60 60)"></rect>
+        <polygon points="60,12 72,44 108,60 72,76 60,108 48,76 12,60 48,44" fill="none" stroke="currentColor" stroke-width="1.2"></polygon>
+        <circle cx="60" cy="60" r="16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"></circle>
+        <circle cx="60" cy="60" r="5" fill="currentColor"></circle>
+      </g>
+    </defs>
+  </svg>
+  <div class="min-h-screen w-full bg-primary relative flex flex-col overflow-x-hidden">
+
+    <!-- Floating Ambient Golden Petals (Continuous Motion) -->
+    <div class="pointer-events-none fixed inset-0 z-30 overflow-hidden" aria-hidden="true">
+      <svg viewBox="0 0 24 24" class="w-4 h-4 text-accent animate-petal-1 absolute top-12 left-[12%]">
+        <path fill="currentColor" d="M12,2 C16,7 18,13 12,22 C6,13 8,7 12,2 Z"></path>
+      </svg>
+      <svg viewBox="0 0 24 24" class="w-3 h-3 text-surface animate-petal-2 absolute top-8 left-[48%]">
+        <path fill="currentColor" d="M12,2 C16,7 18,13 12,22 C6,13 8,7 12,2 Z"></path>
+      </svg>
+      <svg viewBox="0 0 24 24" class="w-4 h-4 text-accent animate-petal-3 absolute top-16 left-[84%]">
+        <path fill="currentColor" d="M12,2 C16,7 18,13 12,22 C6,13 8,7 12,2 Z"></path>
+      </svg>
+    </div>
+
+    <!-- Top-Center Dynamic Island Audio Player -->
+    <aside aria-label="Wedding soundtrack player" class="fixed top-gutter-sm left-1/2 -translate-x-1/2 z-50 w-max max-w-[92vw]">
+      <div class="bg-on-surface text-surface border border-accent/40 rounded-full px-gutter-md py-gutter-xs flex items-center gap-gutter-sm shadow-xl">
+        <!-- Spinning Vinyl Disc SVG -->
+        <div id="vinyl-disc" class="w-7 h-7 rounded-full bg-primary-container border border-accent/60 flex items-center justify-center shrink-0 animate-vinyl-spin">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="#D4AF37" stroke-opacity="0.5" stroke-width="1"></circle>
+            <circle cx="12" cy="12" r="3" fill="#F9F7F1"></circle>
+          </svg>
+        </div>
+
+        <!-- Track Title -->
+        <div class="flex flex-col leading-none pr-gutter-xs">
+          <span class="font-label text-label-sm text-surface truncate max-w-[160px] sm:max-w-xs" data-design-text-token="label-sm">
+            Kisah Sempurna — Mahalini
+          </span>
+        </div>
+
+        <!-- Animated Equalizer Bars -->
+        <div class="flex items-end gap-gutter-xs h-3.5 px-gutter-xs" aria-hidden="true">
+          <span class="eq-bar w-1 h-full bg-accent rounded-full"></span>
+          <span class="eq-bar eq-bar-2 w-1 h-full bg-accent rounded-full"></span>
+          <span class="eq-bar eq-bar-3 w-1 h-full bg-accent rounded-full"></span>
+        </div>
+
+        <!-- Play / Pause Toggle -->
+        <button id="island-audio-toggle" type="button" aria-label="Pause wedding music" class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-colors duration-state-change shrink-0">
+          <span id="island-audio-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">pause</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Sticky Top Navigation (with top clearance for Dynamic Island) -->
+    <header class="sticky top-0 z-40 bg-primary/95 border-b border-on-primary/20 pt-12">
+      <nav aria-label="Primary sections" class="max-w-3xl mx-auto grid grid-cols-4 text-center py-gutter-sm px-gutter-sm">
+        <a href="../cover-invitation/CoverInvitation.html" class="font-label text-label-sm uppercase tracking-widest text-on-primary hover:text-accent transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">HOME</span>
+        </a>
+        <a href="#venue" class="font-label text-label-sm uppercase tracking-widest text-on-primary hover:text-accent transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">VENUE</span>
+        </a>
+        <a href="#gift" class="font-label text-label-sm uppercase tracking-widest text-on-primary hover:text-accent transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">GIFT</span>
+        </a>
+        <a href="#rsvp" class="font-label text-label-sm uppercase tracking-widest text-on-primary hover:text-accent transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">RSVP</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Top Full-Width Pre-Wedding Video Hero Section -->
+    <section aria-label="Pre-Wedding Film" class="relative w-full h-[340px] sm:h-[420px] md:h-[520px] bg-secondary overflow-hidden">
+      <!-- HTML5 Video Element (ready for coding agent MP4 source, using pre-wedding poster) -->
+      <video id="prewed-video" autoplay muted loop playsinline poster="../../images/portrait_closing.jpg" class="absolute inset-0 w-full h-full object-cover"></video>
+      <!-- Fallback / Atmospheric Poster Overlay -->
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6fHcj4U1aH9WP_2gwI3nOM12Pgq39bYRPMbxrPPCbIdJ2nyB5_1rw5O0en0OiiaVqbBFgA93jLjzxvueBzoTgv4EMEKqLNd58fkGafNM1bDtd9zYoHPIUZllF_ThwSTkljaysJB9lRB9PFOy0xBgJhsrhhcOJ-bmDHZ-Opk7KK-hagyeTy3erlboz9mVUv-YgNa-fb-pMr-huwLvGgy0VOBJ6mXTnUc2UXJrdAO5LptINgRFRCMbE4Q" alt="Putri and Teddy pre-wedding film preview" class="absolute inset-0 w-full h-full object-cover pointer-events-none" data-stitch-original-src="35bb4cada69d7841===../../images/portrait_closing.jpg">
+      <!-- Corner Gold Filigree & Twinkling Sparkles -->
+      <svg viewBox="0 0 60 60" class="pointer-events-none absolute top-gutter-md left-gutter-md w-12 h-12 opacity-80" aria-hidden="true">
+        <use href="#corner-filigree"></use>
+      </svg>
+      <svg viewBox="0 0 60 60" class="pointer-events-none absolute top-gutter-md right-gutter-md w-12 h-12 opacity-80 scale-x-[-1]" aria-hidden="true">
+        <use href="#corner-filigree"></use>
+      </svg>
+      <svg viewBox="0 0 24 24" class="pointer-events-none absolute top-20 left-[18%] w-5 h-5 animate-twinkle" aria-hidden="true">
+        <use href="#gold-sparkle"></use>
+      </svg>
+      <svg viewBox="0 0 24 24" class="pointer-events-none absolute top-24 right-[20%] w-4 h-4 animate-twinkle-delayed" aria-hidden="true">
+        <use href="#gold-sparkle"></use>
+      </svg>
+
+      <div class="absolute inset-0 bg-primary/45 flex flex-col items-center justify-end text-center p-gutter-lg md:p-gutter-xl gap-gutter-xs">
+        <span class="inline-flex items-center gap-gutter-xs bg-on-surface/75 text-surface border border-accent/50 rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase tracking-widest">
+          <span class="material-symbols-outlined text-body-md text-accent" aria-hidden="true">movie</span>
+          <span data-design-text-token="label-sm">Pre-Wedding Film</span>
+        </span>
+        <svg viewBox="0 0 240 32" class="w-44 h-6 text-accent/90" aria-hidden="true">
+          <use href="#calligraphy-flourish"></use>
+        </svg>
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-primary" data-design-text-token="display-lg-mobile">
+          Putri &amp; Teddy
+        </h1>
+        <p class="font-body text-body-lg italic text-on-primary/90" data-design-text-token="body-lg">
+          December 12, 2026 • Jakarta Selatan
+        </p>
+      </div>
+    </section>
+
+    <!-- Running Calligraphic Typographic Ribbon -->
+    <div class="bg-secondary text-accent border-y border-accent/40 py-gutter-xs overflow-hidden whitespace-nowrap" aria-hidden="true">
+      <div class="animate-ribbon inline-flex items-center gap-gutter-lg font-body text-body-lg italic tracking-wider">
+        <span>The Wedding of Putri &amp; Teddy</span>
+        <span>✦</span>
+        <span>Saturday, December 12, 2026</span>
+        <span>✦</span>
+        <span>Aldevco Octagon Building, Jakarta</span>
+        <span>✦</span>
+        <span>Forever &amp; Always</span>
+        <span>✦</span>
+        <span>The Wedding of Putri &amp; Teddy</span>
+        <span>✦</span>
+        <span>Saturday, December 12, 2026</span>
+        <span>✦</span>
+        <span>Aldevco Octagon Building, Jakarta</span>
+        <span>✦</span>
+        <span>Forever &amp; Always</span>
+        <span>✦</span>
+      </div>
+    </div>
+
+    <!-- Geometric Mosaic Tile Border Band -->
+    <div class="bg-mosaic-tile-band h-3 w-full border-b border-accent/40" aria-hidden="true"></div>
+
+    <!-- Section 1: Wedding Day & Venue (#venue) with Atmospheric Photo Background & Mosaic -->
+    <section id="venue" class="relative bg-primary bg-mosaic-burgundy text-on-primary px-page-margin md:px-gutter-xl pt-gutter-lg md:pt-section pb-section overflow-hidden">
+      <!-- Layered Pre-Wedding Photo Background with Burgundy Scrim -->
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCV27GEPsFiCxzTnbo9DfZrJVsGz3lpVlzQFiaYlwGabmhfY_H9ZzVny3i3aBCWGqFG59iqC5Th9cjcD2yA62OOmqS5LgO66tjNP1XI2Pf75xhdtYawADK7_6r3FzXSV0oiD9Qwb3X1KYSJ8SF1b9NIhF4r411-rJ5KqSZX-2cmRbgG123aTLeAHdTydL-CfnRiLpcoxZdg-0igynOp9TnTcINDtNosl6C-r2xIyqsYkCRrw_Q4sTkEdAVSUd0" alt aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20" data-stitch-original-src="4e67a35e846c36e4===../../images/portrait_javanese_1.jpg">
+      <div class="pointer-events-none absolute inset-0 bg-primary/80 bg-mosaic-burgundy" aria-hidden="true"></div>
+
+      <!-- Rotating Gold Mandala & 8-Fold Mosaic Star Rosettes -->
+      <svg viewBox="0 0 120 120" class="pointer-events-none absolute -top-8 -right-8 w-36 md:w-48 text-accent/25 animate-slow-spin" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"></circle>
+        <circle cx="60" cy="60" r="40" fill="none" stroke="currentColor" stroke-width="1"></circle>
+        <polygon points="60,12 72,48 108,60 72,72 60,108 48,72 12,60 48,48" fill="none" stroke="currentColor" stroke-width="1"></polygon>
+      </svg>
+      <svg viewBox="0 0 120 120" class="pointer-events-none absolute top-1/3 -left-10 w-28 md:w-36 text-accent/20 animate-float-slow" aria-hidden="true">
+        <use href="#mosaic-star-rosette"></use>
+      </svg>
+      <svg viewBox="0 0 120 120" class="pointer-events-none absolute bottom-1/4 -right-10 w-28 md:w-36 text-accent/20 animate-float-slow" aria-hidden="true">
+        <use href="#mosaic-star-rosette"></use>
+      </svg>
+
+      <!-- Swaying Corner SVG Botanical Orchids (Top-Left & Bottom-Right) -->
+      <svg viewBox="0 0 120 140" class="pointer-events-none absolute -top-2 -left-2 w-24 md:w-32 text-accent/40 animate-sway scroll-ornament" aria-hidden="true">
+        <g fill="#4F6344" fill-opacity="0.7">
+          <ellipse cx="32" cy="40" rx="18" ry="6" transform="rotate(-35 32 40)"></ellipse>
+          <ellipse cx="52" cy="28" rx="16" ry="5" transform="rotate(20 52 28)"></ellipse>
+          <ellipse cx="26" cy="70" rx="14" ry="5" transform="rotate(-10 26 70)"></ellipse>
+        </g>
+        <g transform="translate(46, 52)">
+          <circle cx="0" cy="-10" r="8" fill="#7D2B28"></circle>
+          <circle cx="-9" cy="0" r="7" fill="#6B1D16"></circle>
+          <circle cx="9" cy="0" r="7" fill="#6B1D16"></circle>
+          <circle cx="0" cy="8" r="7" fill="#5F1414"></circle>
+          <circle cx="0" cy="0" r="4" fill="#D4AF37"></circle>
+        </g>
+      </svg>
+
+      <svg viewBox="0 0 120 140" class="pointer-events-none absolute -bottom-2 -right-2 w-24 md:w-32 animate-sway-delayed scroll-ornament" aria-hidden="true">
+        <g fill="#4F6344" fill-opacity="0.7">
+          <ellipse cx="82" cy="96" rx="18" ry="6" transform="rotate(-35 82 96)"></ellipse>
+          <ellipse cx="64" cy="110" rx="16" ry="5" transform="rotate(25 64 110)"></ellipse>
+        </g>
+        <g transform="translate(76, 82)">
+          <circle cx="0" cy="-10" r="8" fill="#7D2B28"></circle>
+          <circle cx="-9" cy="0" r="7" fill="#6B1D16"></circle>
+          <circle cx="9" cy="0" r="7" fill="#6B1D16"></circle>
+          <circle cx="0" cy="8" r="7" fill="#5F1414"></circle>
+          <circle cx="0" cy="0" r="4" fill="#D4AF37"></circle>
+        </g>
+      </svg>
+
+      <div class="relative z-10 max-w-2xl mx-auto w-full flex flex-col items-center text-center gap-gutter-lg reveal-on-scroll">
+        <!-- Square Lace Doily Monogram Crest with Slow-Spinning Halo -->
+        <div class="relative w-36 h-36 flex items-center justify-center">
+          <svg viewBox="0 0 160 160" class="absolute inset-0 w-full h-full animate-slow-spin opacity-60" aria-hidden="true">
+            <circle cx="80" cy="80" r="74" fill="none" stroke="#D4AF37" stroke-width="1" stroke-dasharray="4 6"></circle>
+            <circle cx="80" cy="80" r="66" fill="none" stroke="#F9F7F1" stroke-width="1" stroke-dasharray="2 8"></circle>
+          </svg>
+          <svg viewBox="0 0 140 140" class="relative w-28 h-28" aria-hidden="true">
+            <g fill="#F9F7F1">
+              <circle cx="24" cy="14" r="9"></circle><circle cx="42" cy="14" r="9"></circle><circle cx="60" cy="14" r="9"></circle>
+              <circle cx="80" cy="14" r="9"></circle><circle cx="98" cy="14" r="9"></circle><circle cx="116" cy="14" r="9"></circle>
+              <circle cx="24" cy="126" r="9"></circle><circle cx="42" cy="126" r="9"></circle><circle cx="60" cy="126" r="9"></circle>
+              <circle cx="80" cy="126" r="9"></circle><circle cx="98" cy="126" r="9"></circle><circle cx="116" cy="126" r="9"></circle>
+              <circle cx="14" cy="30" r="9"></circle><circle cx="14" cy="48" r="9"></circle><circle cx="14" cy="66" r="9"></circle>
+              <circle cx="14" cy="84" r="9"></circle><circle cx="14" cy="102" r="9"></circle><circle cx="14" cy="116" r="9"></circle>
+              <circle cx="126" cy="30" r="9"></circle><circle cx="126" cy="48" r="9"></circle><circle cx="126" cy="66" r="9"></circle>
+              <circle cx="126" cy="84" r="9"></circle><circle cx="126" cy="102" r="9"></circle><circle cx="126" cy="116" r="9"></circle>
+            </g>
+            <rect x="20" y="20" width="100" height="100" fill="#4A0407"></rect>
+            <rect x="26" y="26" width="88" height="88" fill="#F9F7F1" stroke="#4A0407" stroke-width="1.5" stroke-dasharray="3 3"></rect>
+          </svg>
+          <span class="absolute font-display text-headline-lg-mobile text-primary select-none" data-design-text-token="headline-lg-mobile">
+            PT
+          </span>
+        </div>
+
+        <!-- Calligraphic Sacred Crest -->
+        <svg viewBox="0 0 260 44" class="w-56 h-10 text-accent/90 -mb-gutter-sm" aria-hidden="true">
+          <use href="#calligraphy-crest"></use>
+        </svg>
+
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-primary" data-design-text-token="headline-lg">
+          Wedding Day
+        </h2>
+
+        <svg viewBox="0 0 240 32" class="w-48 h-6 text-accent/80 -mt-gutter-sm" aria-hidden="true">
+          <use href="#calligraphy-flourish"></use>
+        </svg>
+
+        <p class="font-label text-label-lg uppercase tracking-widest text-on-primary tabular-nums" data-design-text-token="label-lg">
+          SATURDAY, DECEMBER 12, 2026
+        </p>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="font-body text-body-lg italic text-on-primary/90" data-design-text-token="body-lg">Time :</p>
+          <p class="font-body text-body-lg italic text-on-primary tabular-nums" data-design-text-token="body-lg">Akad : 08.00 WIB - 09.30 WIB</p>
+          <p class="font-body text-body-lg italic text-on-primary tabular-nums" data-design-text-token="body-lg">Reception : 11.00 WIB - 13.00 WIB</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs max-w-md">
+          <p class="font-body text-body-lg italic text-on-primary/90" data-design-text-token="body-lg">Location :</p>
+          <p class="font-body text-body-lg italic text-on-primary" data-design-text-token="body-lg">Aldevco Octagon Building</p>
+          <p class="font-body text-body-lg italic text-on-primary/90 text-pretty" data-design-text-token="body-lg">
+            Jl. Wr. Jati Barat Raya No.75, RT.12/RW.5, Kalibata, Kec. Pancoran, Kota Jakarta Selatan, DKI Jakarta 12740
+          </p>
+        </div>
+
+        <!-- Ornate Framed Google Maps Card Directly Below Written Address -->
+        <div class="w-full max-w-xl bg-primary-container/70 border-2 border-accent/60 p-gutter-sm rounded-md shadow-xl">
+          <div class="w-full rounded-sm overflow-hidden border border-surface/40 bg-surface text-on-surface relative">
+            <svg viewBox="0 0 360 175" class="w-full h-48 md:h-60 block" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map to Aldevco Octagon Building, Jakarta Selatan">
+              <rect width="360" height="175" fill="#EDEBE4"></rect>
+              <polygon points="0,0 110,0 90,70 0,60" fill="#DDE5D5"></polygon>
+              <polygon points="240,100 360,90 360,175 220,175" fill="#DDE5D5"></polygon>
+              <path d="M135,0 Q145,55 128,110 T142,175" fill="none" stroke="#B7D7EC" stroke-width="10"></path>
+              <path d="M0,78 L360,48" stroke="#FFFFFF" stroke-width="6"></path>
+              <path d="M0,132 L260,175" stroke="#FFFFFF" stroke-width="5"></path>
+              <path d="M235,0 L215,175" stroke="#FFFFFF" stroke-width="6"></path>
+              <path d="M180,0 L172,175" stroke="#F8D88C" stroke-width="9"></path>
+              <path d="M180,0 L172,175" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 4"></path>
+              <text x="28" y="72" fill="#5F5F5A" font-size="10" font-family="PT Sans, sans-serif">Jl. Timbul</text>
+              <text x="18" y="148" fill="#5F5F5A" font-size="10" font-family="PT Sans, sans-serif">Jl. Pejaten</text>
+              <text x="236" y="102" fill="#474743" font-size="10" font-weight="700" font-family="PT Sans, sans-serif">Kalibata</text>
+              <g transform="translate(176, 86)">
+                <ellipse cx="0" cy="2" rx="8" ry="3" fill="#1B1C19" fill-opacity="0.22"></ellipse>
+                <path d="M0,0 C-10,-14 -14,-21 -14,-28 A14,14 0 1,1 14,-28 C14,-21 10,-14 0,0 Z" fill="#C62828"></path>
+                <circle cx="0" cy="-28" r="5" fill="#FFFFFF"></circle>
+              </g>
+            </svg>
+            <a href="https://maps.google.com/?q=Aldevco+Octagon+Building+Jakarta" target="_blank" rel="noopener noreferrer" class="absolute bottom-gutter-sm right-gutter-sm inline-flex items-center gap-gutter-xs bg-primary text-on-primary border border-accent/60 rounded-sm px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change shadow-md">
+              <span data-design-text-token="label-sm">Open Google Maps</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ornate Calligraphic & Mosaic Divider -->
+    <div class="bg-primary py-gutter-sm flex flex-col items-center gap-gutter-xs" aria-hidden="true">
+      <div class="bg-mosaic-tile-band h-2 w-full opacity-80"></div>
+      <svg viewBox="0 0 240 32" class="w-60 h-8 text-accent/80">
+        <use href="#calligraphy-flourish"></use>
+      </svg>
+    </div>
+
+    <!-- Section 2: Wedding Gift (#gift) -->
+    <section id="gift" class="relative bg-primary bg-mosaic-burgundy px-page-margin md:px-gutter-xl pb-section pt-gutter-md overflow-hidden">
+      <svg viewBox="0 0 110 110" class="pointer-events-none absolute -left-3 top-2 w-24 md:w-32 animate-sway" aria-hidden="true">
+        <use href="#floral-cluster"></use>
+      </svg>
+      <svg viewBox="0 0 110 110" class="pointer-events-none absolute -right-3 bottom-2 w-24 md:w-32 animate-sway-delayed scale-x-[-1]" aria-hidden="true">
+        <use href="#floral-cluster"></use>
+      </svg>
+      <svg viewBox="0 0 120 120" class="pointer-events-none absolute top-4 right-8 w-20 md:w-24 text-accent/20 animate-slow-spin" aria-hidden="true">
+        <use href="#mosaic-star-rosette"></use>
+      </svg>
+      <svg viewBox="0 0 120 120" class="pointer-events-none absolute bottom-4 left-8 w-20 md:w-24 text-accent/20 animate-float-slow" aria-hidden="true">
+        <use href="#mosaic-star-rosette"></use>
+      </svg>
+
+      <div class="relative z-10 max-w-2xl mx-auto w-full reveal-on-scroll">
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border-2 border-primary outline outline-2 outline-surface p-gutter-lg md:p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <header class="flex flex-col items-center gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Wedding gift
+            </h2>
+            <svg viewBox="0 0 240 32" class="w-40 h-5 text-primary/60" aria-hidden="true">
+              <use href="#calligraphy-flourish"></use>
+            </svg>
+          </header>
+          <p class="font-body text-body-lg italic text-on-surface-variant text-pretty max-w-md" data-design-text-token="body-lg">
+            For those of you who want to give us a token of love, please click here
+          </p>
+          <button id="toggle-gift-btn" type="button" class="font-label text-label-lg uppercase tracking-widest text-on-surface underline underline-offset-4 hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">CLICK HERE</span>
+          </button>
+
+          <!-- Progressive disclosure: Bank account details -->
+          <div id="gift-details" class="hidden w-full border-t border-outline/30 pt-gutter-md flex flex-col gap-gutter-sm text-center">
+            <p class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Bank BCA</p>
+            <p class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">5240 8891 02</p>
+            <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">a.n. Putri Maharani</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Geometric Mosaic Tile Border Band -->
+    <div class="bg-mosaic-tile-band h-3 w-full border-y border-accent/40" aria-hidden="true"></div>
+
+    <!-- Section 2B: Our Story / Narasi Calon Mempelai -->
+    <section id="story" class="relative bg-surface bg-mosaic-ivory text-on-surface px-page-margin md:px-gutter-xl py-section overflow-hidden">
+      <svg viewBox="0 0 110 110" class="pointer-events-none absolute -top-2 -left-2 w-24 md:w-32 opacity-30 animate-sway-delayed scale-x-[-1]" aria-hidden="true">
+        <use href="#floral-cluster"></use>
+      </svg>
+      <svg viewBox="0 0 110 110" class="pointer-events-none absolute -top-2 -right-2 w-24 md:w-32 opacity-30 animate-sway" aria-hidden="true">
+        <use href="#floral-cluster"></use>
+      </svg>
+      <svg viewBox="0 0 120 120" class="pointer-events-none absolute top-1/2 -left-10 -translate-y-1/2 w-28 md:w-36 text-primary/10 animate-slow-spin" aria-hidden="true">
+        <use href="#mosaic-star-rosette"></use>
+      </svg>
+      <svg viewBox="0 0 120 120" class="pointer-events-none absolute top-1/2 -right-10 -translate-y-1/2 w-28 md:w-36 text-primary/10 animate-slow-spin" aria-hidden="true">
+        <use href="#mosaic-star-rosette"></use>
+      </svg>
+      <svg viewBox="0 0 60 60" class="pointer-events-none absolute bottom-4 left-4 w-10 h-10 opacity-50 -scale-y-100" aria-hidden="true">
+        <use href="#corner-filigree"></use>
+      </svg>
+      <svg viewBox="0 0 60 60" class="pointer-events-none absolute bottom-4 right-4 w-10 h-10 opacity-50 scale-[-1]" aria-hidden="true">
+        <use href="#corner-filigree"></use>
+      </svg>
+      <svg viewBox="0 0 24 24" class="pointer-events-none absolute top-10 left-[12%] w-5 h-5 animate-twinkle" aria-hidden="true">
+        <use href="#gold-sparkle"></use>
+      </svg>
+      <svg viewBox="0 0 24 24" class="pointer-events-none absolute bottom-10 right-[14%] w-4 h-4 animate-twinkle-delayed" aria-hidden="true">
+        <use href="#gold-sparkle"></use>
+      </svg>
+
+      <div class="relative z-10 max-w-4xl mx-auto w-full flex flex-col items-center text-center gap-gutter-lg reveal-on-scroll">
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary" data-design-text-token="headline-lg">
+            Our Story
+          </h2>
+          <svg viewBox="0 0 240 32" class="w-44 h-5 text-primary/65" aria-hidden="true">
+            <use href="#calligraphy-flourish"></use>
+          </svg>
+        </div>
+        <p class="font-body text-body-lg italic text-on-surface-variant max-w-2xl text-pretty" data-design-text-token="body-lg">
+          &#34;Two paths that crossed by chance, grew through laughter and prayer, and now unite in a lifelong promise.&#34;
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md w-full text-left">
+          <article class="bg-surface border border-accent/50 p-gutter-md rounded-sm shadow-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-widest text-primary" data-design-text-token="label-sm">2022 • First Met</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">An Unexpected Hello</h3>
+            <p class="font-label text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Putri &amp; Teddy first met at a friend&#39;s gathering in South Jakarta, bonding over coffee and shared dreams.
+            </p>
+          </article>
+          <article class="bg-surface border border-accent/50 p-gutter-md rounded-sm shadow-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-widest text-primary" data-design-text-token="label-sm">2025 • The Proposal</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">A Promise Under Twilight</h3>
+            <p class="font-label text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Surrounded by family blessings, Teddy asked for Putri&#39;s hand to build a warm home together.
+            </p>
+          </article>
+          <article class="bg-surface border border-accent/50 p-gutter-md rounded-sm shadow-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-widest text-primary" data-design-text-token="label-sm">Dec 12, 2026 • Forever</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Beginning Our Chapter</h3>
+            <p class="font-label text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              With gratitude, we invite our dearest family and friends to witness our sacred Akad and Reception.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Geometric Mosaic Tile Border Band -->
+    <div class="bg-mosaic-tile-band h-3 w-full border-y border-accent/40" aria-hidden="true"></div>
+
+    <!-- Section 3: Portrait of us — Interactive Swipeable Card-Deck Carousel -->
+    <section class="relative bg-secondary bg-mosaic-olive text-on-secondary px-page-margin md:px-gutter-xl py-section overflow-hidden">
+      <!-- Atmospheric Photo Background with Olive Scrim & Mosaic -->
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAw_C3jw8cncNN93vZRR-7Pj2idFNa1GHhnOKj0oPw5CpuRW1Pc2BHWwtWMnnb4Eos2SGNnk3a1ew8r99Q7mYSFufxJZD_gHPBjIRRpo-CrokRtVCljCbjxGYMk_c3Xuc_C1rXpwcW_5NA9RpUmbxxaRrfuoZ6sAUwONb1R0To3kmJkTFtsVdNAdI-qq8IMOh0HWNRyX0ToPtxY8QkgY-5b_wXT6i-Hc4kgOKbcA-8sxlyBjdQ7FgjRxuWC" alt aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-15" data-stitch-original-src="d30f685d0e38fe15===../../images/portrait_maroon_1.jpg">
+      <div class="pointer-events-none absolute inset-0 bg-secondary/85 bg-mosaic-olive" aria-hidden="true"></div>
+
+      <!-- Floating Corner Mandala, Mosaic Star Rosettes, Florals & Sparkles -->
+      <svg viewBox="0 0 120 120" class="pointer-events-none absolute -top-10 -left-10 w-36 md:w-44 text-accent/20 animate-slow-spin" aria-hidden="true">
+        <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5"></circle>
+        <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1"></circle>
+        <rect x="26" y="26" width="68" height="68" fill="none" stroke="currentColor" stroke-width="0.8" transform="rotate(45 60 60)"></rect>
+      </svg>
+      <svg viewBox="0 0 120 120" class="pointer-events-none absolute -bottom-10 -right-10 w-36 md:w-44 text-accent/20 animate-slow-spin" aria-hidden="true">
+        <use href="#mosaic-star-rosette"></use>
+      </svg>
+      <svg viewBox="0 0 110 110" class="pointer-events-none absolute -right-3 top-6 w-24 md:w-32 animate-sway scale-x-[-1]" aria-hidden="true">
+        <use href="#floral-cluster"></use>
+      </svg>
+      <svg viewBox="0 0 110 110" class="pointer-events-none absolute -left-3 bottom-6 w-24 md:w-32 animate-sway-delayed" aria-hidden="true">
+        <use href="#floral-cluster"></use>
+      </svg>
+      <svg viewBox="0 0 24 24" class="pointer-events-none absolute top-24 left-[15%] w-5 h-5 animate-twinkle" aria-hidden="true">
+        <use href="#gold-sparkle"></use>
+      </svg>
+      <svg viewBox="0 0 24 24" class="pointer-events-none absolute bottom-20 right-[16%] w-4 h-4 animate-twinkle-delayed" aria-hidden="true">
+        <use href="#gold-sparkle"></use>
+      </svg>
+
+      <div class="relative z-10 max-w-4xl mx-auto w-full flex flex-col items-center reveal-on-scroll">
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-secondary text-center mb-gutter-xs" data-design-text-token="headline-lg">
+          Portrait of us
+        </h2>
+        <svg viewBox="0 0 240 32" class="w-44 h-5 text-accent/80 mb-gutter-sm" aria-hidden="true">
+          <use href="#calligraphy-flourish"></use>
+        </svg>
+        <p class="font-body text-body-lg italic text-on-secondary/80 text-center mb-gutter-lg" data-design-text-token="body-lg">
+          Swipe left/right or tap the arrows to shuffle our pre-wedding deck
+        </p>
+
+        <!-- Interactive Swipeable 3D Card Deck Container -->
+        <div id="portrait-deck" class="relative w-[264px] sm:w-[300px] md:w-[340px] h-[370px] sm:h-[416px] md:h-[460px] mx-auto cursor-grab active:cursor-grabbing select-none" aria-label="Pre-wedding photo card deck">
+          <figure class="deck-card absolute inset-0 rounded-lg overflow-hidden border-4 border-surface shadow-2xl bg-surface p-gutter-xs flex flex-col" data-index="0">
+            <div class="w-full flex-1 overflow-hidden border border-accent/60 rounded-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCV27GEPsFiCxzTnbo9DfZrJVsGz3lpVlzQFiaYlwGabmhfY_H9ZzVny3i3aBCWGqFG59iqC5Th9cjcD2yA62OOmqS5LgO66tjNP1XI2Pf75xhdtYawADK7_6r3FzXSV0oiD9Qwb3X1KYSJ8SF1b9NIhF4r411-rJ5KqSZX-2cmRbgG123aTLeAHdTydL-CfnRiLpcoxZdg-0igynOp9TnTcINDtNosl6C-r2xIyqsYkCRrw_Q4sTkEdAVSUd0" alt="Putri and Teddy in black Javanese beskap and kebaya" class="w-full h-full object-cover pointer-events-none" data-stitch-original-src="4e67a35e846c36e4===../../images/portrait_javanese_1.jpg">
+            </div>
+            <figcaption class="pt-gutter-xs pb-gutter-xs text-center font-body text-body-lg italic text-primary" data-design-text-token="body-lg">
+              Javanese Heritage
+            </figcaption>
+          </figure>
+          <figure class="deck-card absolute inset-0 rounded-lg overflow-hidden border-4 border-surface shadow-2xl bg-surface p-gutter-xs flex flex-col" data-index="1">
+            <div class="w-full flex-1 overflow-hidden border border-accent/60 rounded-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzljxIZy10mgDrmlBs7rAe4wbJHJ-HBzdOxozacrAXSQiqsjDYBcjPmNISNaLSQaszU4942bltVHDMjnoObCPEpkOLUEaJSmDhvhTU8MNnr9zrgNO0r81sEpET-okskuQUcKNlcv4V9XjIFLQBIAL5Gt2tSTAP24N-gEMPNeyDAZ_eCIlN-CaTjcpYJgzIC_JKWrBITTN_npq6FddU8j69-g2O5K4o-eE-856Mr9pzIaHN-9bsYeGwBMmsIw" alt="Putri and Teddy seated together in Javanese attire" class="w-full h-full object-cover pointer-events-none" data-stitch-original-src="42f0bd7314ec7211===../../images/portrait_javanese_2.jpg">
+            </div>
+            <figcaption class="pt-gutter-xs pb-gutter-xs text-center font-body text-body-lg italic text-primary" data-design-text-token="body-lg">
+              Timeless Serenade
+            </figcaption>
+          </figure>
+          <figure class="deck-card absolute inset-0 rounded-lg overflow-hidden border-4 border-surface shadow-2xl bg-surface p-gutter-xs flex flex-col" data-index="2">
+            <div class="w-full flex-1 overflow-hidden border border-accent/60 rounded-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAw_C3jw8cncNN93vZRR-7Pj2idFNa1GHhnOKj0oPw5CpuRW1Pc2BHWwtWMnnb4Eos2SGNnk3a1ew8r99Q7mYSFufxJZD_gHPBjIRRpo-CrokRtVCljCbjxGYMk_c3Xuc_C1rXpwcW_5NA9RpUmbxxaRrfuoZ6sAUwONb1R0To3kmJkTFtsVdNAdI-qq8IMOh0HWNRyX0ToPtxY8QkgY-5b_wXT6i-Hc4kgOKbcA-8sxlyBjdQ7FgjRxuWC" alt="Putri and Teddy in maroon and gold songket wedding attire" class="w-full h-full object-cover pointer-events-none" data-stitch-original-src="d30f685d0e38fe15===../../images/portrait_maroon_1.jpg">
+            </div>
+            <figcaption class="pt-gutter-xs pb-gutter-xs text-center font-body text-body-lg italic text-primary" data-design-text-token="body-lg">
+              Royal Songket
+            </figcaption>
+          </figure>
+          <figure class="deck-card absolute inset-0 rounded-lg overflow-hidden border-4 border-surface shadow-2xl bg-surface p-gutter-xs flex flex-col" data-index="3">
+            <div class="w-full flex-1 overflow-hidden border border-accent/60 rounded-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6fHcj4U1aH9WP_2gwI3nOM12Pgq39bYRPMbxrPPCbIdJ2nyB5_1rw5O0en0OiiaVqbBFgA93jLjzxvueBzoTgv4EMEKqLNd58fkGafNM1bDtd9zYoHPIUZllF_ThwSTkljaysJB9lRB9PFOy0xBgJhsrhhcOJ-bmDHZ-Opk7KK-hagyeTy3erlboz9mVUv-YgNa-fb-pMr-huwLvGgy0VOBJ6mXTnUc2UXJrdAO5LptINgRFRCMbE4Q" alt="Putri and Teddy smiling warmly at each other" class="w-full h-full object-cover pointer-events-none" data-stitch-original-src="35bb4cada69d7841===../../images/portrait_closing.jpg">
+            </div>
+            <figcaption class="pt-gutter-xs pb-gutter-xs text-center font-body text-body-lg italic text-primary" data-design-text-token="body-lg">
+              With Love, Forever
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Deck Controls -->
+        <div class="flex items-center gap-gutter-md mt-gutter-lg">
+          <button id="deck-prev" type="button" aria-label="Previous photo card" class="w-10 h-10 rounded-full border border-on-secondary/40 text-on-secondary flex items-center justify-center hover:bg-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+          </button>
+          <span id="deck-counter" class="font-label text-label-sm uppercase tracking-widest text-on-secondary tabular-nums" data-design-text-token="label-sm">
+            1 / 4
+          </span>
+          <button id="deck-next" type="button" aria-label="Next photo card" class="w-10 h-10 rounded-full border border-on-secondary/40 text-on-secondary flex items-center justify-center hover:bg-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Geometric Mosaic Tile Border Band -->
+    <div class="bg-mosaic-tile-band h-3 w-full border-y border-accent/40" aria-hidden="true"></div>
+
+    <!-- Section 4: RSVP (#rsvp) -->
+    <section id="rsvp" class="relative bg-surface bg-mosaic-ivory text-on-surface px-page-margin md:px-gutter-xl py-section overflow-hidden">
+      <!-- Swaying Corner Botanical Accents, Mosaic Rosettes & Floating Stars -->
+      <svg viewBox="0 0 110 110" class="pointer-events-none absolute -top-2 -left-2 w-24 md:w-32 opacity-30 animate-sway" aria-hidden="true">
+        <use href="#floral-cluster"></use>
+      </svg>
+      <svg viewBox="0 0 110 110" class="pointer-events-none absolute top-4 right-4 w-20 md:w-28 opacity-25 animate-sway-delayed scale-x-[-1]" aria-hidden="true">
+        <use href="#floral-cluster"></use>
+      </svg>
+      <svg viewBox="0 0 120 120" class="pointer-events-none absolute bottom-4 left-4 w-24 md:w-32 text-primary/15 animate-float-slow" aria-hidden="true">
+        <use href="#mosaic-star-rosette"></use>
+      </svg>
+      <svg viewBox="0 0 120 120" class="pointer-events-none absolute top-1/2 -right-8 w-24 md:w-32 text-primary/15 animate-slow-spin" aria-hidden="true">
+        <use href="#mosaic-star-rosette"></use>
+      </svg>
+      <svg viewBox="0 0 24 24" class="pointer-events-none absolute bottom-10 right-[12%] w-5 h-5 animate-twinkle" aria-hidden="true">
+        <use href="#gold-sparkle"></use>
+      </svg>
+
+      <div class="relative z-10 max-w-xl mx-auto w-full flex flex-col items-center reveal-on-scroll">
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-center mb-gutter-xs" data-design-text-token="headline-lg">
+          RSVP
+        </h2>
+        <svg viewBox="0 0 240 32" class="w-40 h-5 text-primary/65 mb-gutter-sm" aria-hidden="true">
+          <use href="#calligraphy-flourish"></use>
+        </svg>
+        <p class="font-body text-body-lg italic text-on-surface-variant text-center text-pretty max-w-md mb-gutter-lg" data-design-text-token="body-lg">
+          Please kindly register your attendance before December 10, 2026
+        </p>
+
+        <form id="rsvp-form" class="w-full bg-tertiary text-on-tertiary p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md shadow-lg border-2 border-accent/40">
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-on-tertiary" data-design-text-token="title-md">Name</span>
+            <input type="text" name="name" required placeholder="Your full name" class="w-full bg-surface text-on-surface border border-outline/40 rounded-none px-gutter-sm py-gutter-sm font-label text-body-md placeholder:text-outline focus:border-primary focus:ring-0">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-on-tertiary" data-design-text-token="title-md">Number of Guest</span>
+            <input type="number" name="guests" min="1" max="5" value="1" class="w-full bg-surface text-on-surface border border-outline/40 rounded-none px-gutter-sm py-gutter-sm font-label text-body-md tabular-nums focus:border-primary focus:ring-0">
+          </label>
+
+          <fieldset class="flex flex-col gap-gutter-xs">
+            <legend class="font-title text-title-md text-on-tertiary mb-gutter-xs" data-design-text-token="title-md">
+              Attendance confirmation
+            </legend>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="radio" name="attendance" value="yes" checked class="text-primary focus:ring-primary">
+              <span class="font-title text-body-lg text-on-tertiary" data-design-text-token="body-lg">Yes, I will attend</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="radio" name="attendance" value="no" class="text-primary focus:ring-primary">
+              <span class="font-title text-body-lg text-on-tertiary" data-design-text-token="body-lg">Sorry, I cannot attend</span>
+            </label>
+          </fieldset>
+
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="submit" class="w-full bg-secondary text-on-secondary rounded-sm px-gutter-lg py-gutter-sm font-label text-label-lg hover:bg-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Send RSVP</span>
+          </button>
+
+          <p id="rsvp-status" class="hidden font-label text-label-sm text-on-tertiary text-center" role="status">
+            Thank you! Your attendance confirmation has been recorded.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Section 5: Closing Thank You Banner -->
+    <section class="relative w-full overflow-hidden max-h-[520px] border-y-2 border-accent/50">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6fHcj4U1aH9WP_2gwI3nOM12Pgq39bYRPMbxrPPCbIdJ2nyB5_1rw5O0en0OiiaVqbBFgA93jLjzxvueBzoTgv4EMEKqLNd58fkGafNM1bDtd9zYoHPIUZllF_ThwSTkljaysJB9lRB9PFOy0xBgJhsrhhcOJ-bmDHZ-Opk7KK-hagyeTy3erlboz9mVUv-YgNa-fb-pMr-huwLvGgy0VOBJ6mXTnUc2UXJrdAO5LptINgRFRCMbE4Q" alt="Putri and Teddy closing portrait" class="w-full aspect-[4/3] md:aspect-[16/7] object-cover block" data-stitch-original-src="35bb4cada69d7841===../../images/portrait_closing.jpg">
+      <svg viewBox="0 0 60 60" class="pointer-events-none absolute top-gutter-md left-gutter-md w-10 h-10 opacity-75" aria-hidden="true">
+        <use href="#corner-filigree"></use>
+      </svg>
+      <svg viewBox="0 0 60 60" class="pointer-events-none absolute top-gutter-md right-gutter-md w-10 h-10 opacity-75 scale-x-[-1]" aria-hidden="true">
+        <use href="#corner-filigree"></use>
+      </svg>
+      <div class="absolute inset-0 bg-secondary/55 flex flex-col items-center justify-end text-center p-gutter-lg md:p-gutter-xl gap-gutter-sm">
+        <p class="font-body text-body-lg italic text-on-secondary text-pretty max-w-xl" data-design-text-token="body-lg">
+          Your presence and prayers are a joy for us, for that we say thank you.
+        </p>
+        <p class="font-body text-body-lg italic text-on-secondary" data-design-text-token="body-lg">
+          With Love,
+        </p>
+        <p class="font-display text-display-lg-mobile md:text-display-lg text-on-secondary" data-design-text-token="display-lg-mobile">
+          Putri &amp; Teddy
+        </p>
+        <svg viewBox="0 0 240 32" class="w-40 h-5 text-accent/90" aria-hidden="true">
+          <use href="#calligraphy-flourish"></use>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Geometric Mosaic Tile Border Band -->
+    <div class="bg-mosaic-tile-band h-3 w-full border-b border-accent/40" aria-hidden="true"></div>
+
+    <!-- Section 6: Wishes & Prayer (WhatsApp Group Chat Style with Scrollable Feed) -->
+    <section class="relative bg-secondary bg-mosaic-olive text-on-secondary px-page-margin md:px-gutter-xl py-section overflow-hidden">
+      <svg viewBox="0 0 110 110" class="pointer-events-none absolute -left-3 top-6 w-24 md:w-32 animate-sway" aria-hidden="true">
+        <use href="#floral-cluster"></use>
+      </svg>
+      <svg viewBox="0 0 110 110" class="pointer-events-none absolute -right-3 bottom-6 w-24 md:w-32 animate-sway-delayed scale-x-[-1]" aria-hidden="true">
+        <use href="#floral-cluster"></use>
+      </svg>
+      <svg viewBox="0 0 120 120" class="pointer-events-none absolute top-1/2 -left-10 -translate-y-1/2 w-28 md:w-36 text-accent/15 animate-slow-spin" aria-hidden="true">
+        <use href="#mosaic-star-rosette"></use>
+      </svg>
+      <svg viewBox="0 0 120 120" class="pointer-events-none absolute top-1/2 -right-10 -translate-y-1/2 w-28 md:w-36 text-accent/15 animate-slow-spin" aria-hidden="true">
+        <use href="#mosaic-star-rosette"></use>
+      </svg>
+      <svg viewBox="0 0 24 24" class="pointer-events-none absolute top-14 right-[10%] w-5 h-5 animate-twinkle" aria-hidden="true">
+        <use href="#gold-sparkle"></use>
+      </svg>
+      <svg viewBox="0 0 24 24" class="pointer-events-none absolute bottom-12 left-[10%] w-4 h-4 animate-twinkle-delayed" aria-hidden="true">
+        <use href="#gold-sparkle"></use>
+      </svg>
+
+      <div class="relative z-10 max-w-3xl mx-auto w-full bg-surface text-on-surface rounded-lg overflow-hidden shadow-2xl border border-accent/30 reveal-on-scroll">
+        <!-- WhatsApp-style Group Chat Header -->
+        <header class="bg-primary text-on-primary px-gutter-md py-gutter-sm flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-full bg-surface text-primary flex items-center justify-center font-display text-title-md shrink-0">
+              PT
+            </div>
+            <div>
+              <h2 class="font-label text-label-lg text-on-primary" data-design-text-token="label-lg">
+                Putri &amp; Teddy Wedding Group
+              </h2>
+              <p class="font-label text-label-sm text-on-primary/80" data-design-text-token="label-sm">
+                11 guests online
+              </p>
+            </div>
+          </div>
+          <span class="font-label text-label-sm bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">
+            Live Chat
+          </span>
+        </header>
+
+        <!-- Scrollable Chat Bubble Feed (taller & user-scrollable) -->
+        <div class="bg-mosaic-ivory bg-surface-variant/60 h-[440px] md:h-[500px] overflow-y-auto relative p-gutter-md">
+          <div id="wishes-list" class="flex flex-col gap-gutter-sm">
+            <!-- Incoming Guest Bubble (Left) -->
+            <article class="self-start max-w-[85%] bg-surface text-on-surface p-gutter-sm rounded-lg rounded-tl-none shadow-sm border border-outline/20">
+              <div class="flex items-center justify-between gap-gutter-md mb-gutter-xs">
+                <h3 class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Widdy</h3>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">13:42</span>
+              </div>
+              <p class="font-label text-body-md text-on-surface" data-design-text-token="body-md">
+                Happy wedding mba Putri dan ka Teddy, bahagia selalu!
+              </p>
+            </article>
+
+            <!-- Incoming Guest Bubble (Left) -->
+            <article class="self-start max-w-[85%] bg-surface text-on-surface p-gutter-sm rounded-lg rounded-tl-none shadow-sm border border-outline/20">
+              <div class="flex items-center justify-between gap-gutter-md mb-gutter-xs">
+                <h3 class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Mega</h3>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">13:44</span>
+              </div>
+              <p class="font-label text-body-md text-on-surface" data-design-text-token="body-md">
+                Bismillah lancar-lancar bestie! Bahagia dunia akhirat.
+              </p>
+            </article>
+
+            <!-- Couple Reply Bubble (Right) -->
+            <article class="self-end max-w-[85%] bg-primary text-on-primary p-gutter-sm rounded-lg rounded-tr-none shadow-sm">
+              <div class="flex items-center justify-between gap-gutter-md mb-gutter-xs">
+                <h3 class="font-label text-label-sm text-accent" data-design-text-token="label-sm">Putri &amp; Teddy</h3>
+                <span class="font-label text-label-sm text-on-primary/80" data-design-text-token="label-sm">13:45</span>
+              </div>
+              <p class="font-label text-body-md text-on-primary" data-design-text-token="body-md">
+                Terima kasih banyak doa baiknya teman-teman, ditunggu kehadirannya!
+              </p>
+            </article>
+
+            <!-- Incoming Guest Bubble (Left) -->
+            <article class="self-start max-w-[85%] bg-surface text-on-surface p-gutter-sm rounded-lg rounded-tl-none shadow-sm border border-outline/20">
+              <div class="flex items-center justify-between gap-gutter-md mb-gutter-xs">
+                <h3 class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Dini</h3>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">13:46</span>
+              </div>
+              <p class="font-label text-body-md text-on-surface" data-design-text-token="body-md">
+                Selamat ya Putri sayang, semoga lancar semuanya sampai hari H.
+              </p>
+            </article>
+
+            <!-- Incoming Guest Bubble (Left) -->
+            <article class="self-start max-w-[85%] bg-surface text-on-surface p-gutter-sm rounded-lg rounded-tl-none shadow-sm border border-outline/20">
+              <div class="flex items-center justify-between gap-gutter-md mb-gutter-xs">
+                <h3 class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Tria Fitriani</h3>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">13:48</span>
+              </div>
+              <p class="font-label text-body-md text-on-surface" data-design-text-token="body-md">
+                Selamat ya! Bismillah lancar-lancar dan sehat selalu sampai hari bahagianya.
+              </p>
+            </article>
+
+            <!-- Incoming Guest Bubble (Left) -->
+            <article class="self-start max-w-[85%] bg-surface text-on-surface p-gutter-sm rounded-lg rounded-tl-none shadow-sm border border-outline/20">
+              <div class="flex items-center justify-between gap-gutter-md mb-gutter-xs">
+                <h3 class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Khansa</h3>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">13:51</span>
+              </div>
+              <p class="font-label text-body-md text-on-surface" data-design-text-token="body-md">
+                Aww terharu.. lancar lancar sahabatku! See you di pelaminan.
+              </p>
+            </article>
+
+            <!-- Incoming Guest Bubble (Left) -->
+            <article class="self-start max-w-[85%] bg-surface text-on-surface p-gutter-sm rounded-lg rounded-tl-none shadow-sm border border-outline/20">
+              <div class="flex items-center justify-between gap-gutter-md mb-gutter-xs">
+                <h3 class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Rifdah Fajri</h3>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">13:55</span>
+              </div>
+              <p class="font-label text-body-md text-on-surface" data-design-text-token="body-md">
+                Barakallahu lakuma wa baraka alaikuma! Doa terbaik untuk Putri &amp; Teddy.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Chat Input Bar -->
+        <form id="wish-form" class="bg-surface border-t border-outline/30 p-gutter-sm flex flex-col sm:flex-row gap-gutter-sm items-stretch sm:items-center">
+          <input type="text" id="wish-name" required placeholder="Your name" aria-label="Your name" class="sm:w-36 bg-surface-variant/60 text-on-surface border border-outline/30 rounded-full px-gutter-md py-gutter-xs font-label text-body-md placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+          <input type="text" id="wish-message" required placeholder="Type your wishes &amp; prayer..." aria-label="Your wish and prayer" class="flex-1 bg-surface-variant/60 text-on-surface border border-outline/30 rounded-full px-gutter-md py-gutter-xs font-label text-body-md placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+          <button type="submit" class="bg-primary text-on-primary rounded-full px-gutter-lg py-gutter-xs font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change shrink-0">
+            <span data-design-text-token="label-lg">Send</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Geometric Mosaic Tile Border Band -->
+    <div class="bg-mosaic-tile-band h-3 w-full border-y border-accent/40" aria-hidden="true"></div>
+
+    <!-- Section 7: Share Your Moments (QR Code + Clickable Upload Link) -->
+    <section class="relative bg-primary bg-mosaic-burgundy text-on-primary px-page-margin md:px-gutter-xl py-section overflow-hidden">
+      <svg viewBox="0 0 110 110" class="pointer-events-none absolute -left-3 top-4 w-24 md:w-32 animate-sway" aria-hidden="true">
+        <use href="#floral-cluster"></use>
+      </svg>
+      <svg viewBox="0 0 110 110" class="pointer-events-none absolute -right-3 bottom-4 w-24 md:w-32 animate-sway-delayed scale-x-[-1]" aria-hidden="true">
+        <use href="#floral-cluster"></use>
+      </svg>
+      <svg viewBox="0 0 120 120" class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 text-accent/15 animate-slow-spin" aria-hidden="true">
+        <use href="#mosaic-star-rosette"></use>
+      </svg>
+
+      <div class="relative z-10 max-w-xl mx-auto w-full flex flex-col items-center text-center gap-gutter-md reveal-on-scroll">
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-primary" data-design-text-token="headline-lg">
+            Share Your Moments
+          </h2>
+          <svg viewBox="0 0 240 32" class="w-44 h-5 text-accent/80" aria-hidden="true">
+            <use href="#calligraphy-flourish"></use>
+          </svg>
+        </div>
+        <p class="font-body text-body-lg italic text-on-primary/90 text-pretty max-w-md" data-design-text-token="body-lg">
+          Captured a candid smile or joyful memory during our wedding? Scan the QR code or tap the link below to upload your photos to our shared album.
+        </p>
+
+        <!-- Framed SVG QR Code Card -->
+        <div class="bg-surface text-on-surface p-gutter-md rounded-md border-2 border-accent shadow-xl flex flex-col items-center gap-gutter-sm">
+          <svg viewBox="0 0 120 120" class="w-36 h-36" role="img" aria-label="QR Code to upload wedding photos">
+            <rect width="120" height="120" fill="#F9F7F1"></rect>
+            <!-- Top-left finder -->
+            <rect x="10" y="10" width="28" height="28" fill="none" stroke="#4A0407" stroke-width="4"></rect>
+            <rect x="18" y="18" width="12" height="12" fill="#4A0407"></rect>
+            <!-- Top-right finder -->
+            <rect x="82" y="10" width="28" height="28" fill="none" stroke="#4A0407" stroke-width="4"></rect>
+            <rect x="90" y="18" width="12" height="12" fill="#4A0407"></rect>
+            <!-- Bottom-left finder -->
+            <rect x="10" y="82" width="28" height="28" fill="none" stroke="#4A0407" stroke-width="4"></rect>
+            <rect x="18" y="90" width="12" height="12" fill="#4A0407"></rect>
+            <!-- Data modules -->
+            <g fill="#1B1C19">
+              <rect x="46" y="12" width="6" height="6"></rect><rect x="58" y="12" width="6" height="6"></rect><rect x="70" y="18" width="6" height="6"></rect>
+              <rect x="46" y="26" width="6" height="6"></rect><rect x="64" y="26" width="6" height="6"></rect><rect x="52" y="38" width="6" height="6"></rect>
+              <rect x="12" y="48" width="6" height="6"></rect><rect x="24" y="54" width="6" height="6"></rect><rect x="38" y="48" width="6" height="6"></rect>
+              <rect x="50" y="52" width="10" height="10" fill="#4A0407"></rect><rect x="66" y="50" width="6" height="6"></rect><rect x="82" y="48" width="6" height="6"></rect>
+              <rect x="98" y="52" width="6" height="6"></rect><rect x="16" y="66" width="6" height="6"></rect><rect x="32" y="68" width="6" height="6"></rect>
+              <rect x="48" y="70" width="6" height="6"></rect><rect x="68" y="68" width="6" height="6"></rect><rect x="88" y="66" width="6" height="6"></rect>
+              <rect x="102" y="72" width="6" height="6"></rect><rect x="48" y="84" width="6" height="6"></rect><rect x="62" y="84" width="6" height="6"></rect>
+              <rect x="78" y="84" width="6" height="6"></rect><rect x="96" y="84" width="6" height="6"></rect><rect x="54" y="98" width="6" height="6"></rect>
+              <rect x="72" y="98" width="6" height="6"></rect><rect x="88" y="98" width="6" height="6"></rect><rect x="102" y="100" width="6" height="6"></rect>
+            </g>
+          </svg>
+          <a href="#share-album" class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary rounded-sm px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_a_photo</span>
+            <span data-design-text-token="label-sm">Upload Photos to Album</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Geometric Mosaic Tile Border Band -->
+    <div class="bg-mosaic-tile-band h-3 w-full border-t border-accent/40" aria-hidden="true"></div>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-on-secondary px-page-margin pb-section pt-gutter-md flex flex-col items-center text-center gap-gutter-md">
+      <svg viewBox="0 0 240 32" class="w-40 h-5 text-accent/80" aria-hidden="true">
+        <use href="#calligraphy-flourish"></use>
+      </svg>
+      <p class="font-body text-body-lg italic text-on-secondary/80" data-design-text-token="body-lg">
+        Design + Invitation by :
+      </p>
+      <p class="font-display text-headline-lg-mobile text-on-secondary" data-design-text-token="headline-lg-mobile">
+        Velvet &amp; Lace
+      </p>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#venue" aria-label="Instagram" class="w-10 h-10 rounded-sm bg-on-secondary/10 text-on-secondary flex items-center justify-center hover:bg-primary transition-colors">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">photo_camera</span>
+        </a>
+        <a href="#gift" aria-label="Copy invitation link" class="w-10 h-10 rounded-sm bg-on-secondary/10 text-on-secondary flex items-center justify-center hover:bg-primary transition-colors">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">link</span>
+        </a>
+        <a href="#rsvp" aria-label="Share via WhatsApp" class="w-10 h-10 rounded-sm bg-on-secondary/10 text-on-secondary flex items-center justify-center hover:bg-primary transition-colors">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chat</span>
+        </a>
+      </div>
+    </footer>
+
+    <!-- Live Pop-up Guest Wish Toast -->
+    <div id="wish-toast" class="fixed bottom-gutter-md right-gutter-md z-40 max-w-[260px] bg-surface text-on-surface border border-primary/25 rounded-md p-gutter-sm shadow-lg flex items-center gap-gutter-sm" role="status" aria-live="polite">
+      <span class="material-symbols-outlined text-primary text-headline-md shrink-0" aria-hidden="true">favorite</span>
+      <p id="wish-toast-text" class="font-label text-label-sm text-on-surface truncate" data-design-text-token="label-sm">
+        Widdy: Happy wedding mba Putri!
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    // 1. Dynamic Island Audio Play/Pause Toggle
+    (function () {
+      var btn = document.getElementById('island-audio-toggle');
+      var icon = document.getElementById('island-audio-icon');
+      var disc = document.getElementById('vinyl-disc');
+      var bars = document.querySelectorAll('.eq-bar');
+      var isPlaying = true;
+      btn.addEventListener('click', function () {
+        isPlaying = !isPlaying;
+        icon.textContent = isPlaying ? 'pause' : 'play_arrow';
+        btn.setAttribute('aria-label', isPlaying ? 'Pause wedding music' : 'Play wedding music');
+        disc.classList.toggle('paused-anim', !isPlaying);
+        bars.forEach(function (b) { b.classList.toggle('paused-anim', !isPlaying); });
+      });
+    })();
+
+    // 2. Stacked Card-Deck Carousel
+    (function () {
+      var cards = Array.from(document.querySelectorAll('.deck-card'));
+      var counter = document.getElementById('deck-counter');
+      var active = 0;
+
+      function renderDeck() {
+        var total = cards.length;
+        cards.forEach(function (card, i) {
+          var offset = (i - active + total) % total;
+          if (offset === 0) {
+            card.style.zIndex = 40;
+            card.style.transform = 'translateY(0px) rotate(0deg) scale(1)';
+            card.style.opacity = '1';
+          } else if (offset === 1) {
+            card.style.zIndex = 30;
+            card.style.transform = 'translateY(10px) translateX(10px) rotate(3deg) scale(0.96)';
+            card.style.opacity = '0.92';
+          } else if (offset === 2) {
+            card.style.zIndex = 20;
+            card.style.transform = 'translateY(18px) translateX(-10px) rotate(-3deg) scale(0.92)';
+            card.style.opacity = '0.82';
+          } else {
+            card.style.zIndex = 10;
+            card.style.transform = 'translateY(24px) scale(0.88)';
+            card.style.opacity = '0.7';
+          }
+        });
+        if (counter) counter.textContent = (active + 1) + ' / ' + total;
+      }
+
+      function nextCard() {
+        var front = cards[active];
+        front.style.transform = 'translateX(120px) rotate(12deg) scale(0.92)';
+        front.style.opacity = '0';
+        setTimeout(function () {
+          active = (active + 1) % cards.length;
+          renderDeck();
+        }, 220);
+      }
+
+      function prevCard() {
+        active = (active - 1 + cards.length) % cards.length;
+        renderDeck();
+      }
+
+      var deckEl = document.getElementById('portrait-deck');
+      var startX = 0;
+      deckEl.addEventListener('touchstart', function (e) {
+        startX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      deckEl.addEventListener('touchend', function (e) {
+        var diff = e.changedTouches[0].clientX - startX;
+        if (diff < -35) nextCard();
+        else if (diff > 35) prevCard();
+      }, { passive: true });
+      deckEl.addEventListener('click', nextCard);
+
+      document.getElementById('deck-next').addEventListener('click', nextCard);
+      document.getElementById('deck-prev').addEventListener('click', prevCard);
+      renderDeck();
+    })();
+
+    // 3. Scroll-Triggered Reveal & Scroll-Linked Ornament Drift
+    (function () {
+      var reveals = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      var ornaments = document.querySelectorAll('.scroll-ornament');
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY || 0;
+        var deg = (y * 0.03) % 12;
+        ornaments.forEach(function (el, idx) {
+          el.style.transform = 'rotate(' + (idx % 2 === 0 ? deg : -deg) + 'deg)';
+        });
+      }, { passive: true });
+    })();
+
+    // 4. Cycling Live Wish Pop-up Toast
+    (function () {
+      var toasts = [
+        'Widdy: Happy wedding mba Putri!',
+        'Mega: Bismillah lancar-lancar bestie!',
+        'Dini: Semoga lancar sampai hari H.',
+        'Tria: Sehat selalu sampai hari bahagianya!'
+      ];
+      var idx = 0;
+      var textEl = document.getElementById('wish-toast-text');
+      setInterval(function () {
+        idx = (idx + 1) % toasts.length;
+        if (textEl) textEl.textContent = toasts[idx];
+      }, 4000);
+    })();
+
+    // 5. Toggle Wedding Gift details & RSVP & New Chat Bubble Wish
+    document.getElementById('toggle-gift-btn').addEventListener('click', function () {
+      document.getElementById('gift-details').classList.toggle('hidden');
+    });
+
+    document.getElementById('rsvp-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('rsvp-status').classList.remove('hidden');
+    });
+
+    document.getElementById('wish-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nameInput = document.getElementById('wish-name');
+      var msgInput = document.getElementById('wish-message');
+      var name = nameInput.value.trim();
+      var msg = msgInput.value.trim();
+      if (!name || !msg) return;
+
+      var list = document.getElementById('wishes-list');
+      var bubble = document.createElement('article');
+      bubble.className = 'self-start max-w-[85%] bg-surface text-on-surface p-gutter-sm rounded-lg rounded-tl-none shadow-sm border border-outline/20';
+      bubble.innerHTML =
+        '<div class="flex items-center justify-between gap-gutter-md mb-gutter-xs">' +
+          '<h3 class="font-label text-label-sm font-bold text-primary"></h3>' +
+          '<span class="font-label text-label-sm text-on-surface-variant">Baru saja</span>' +
+        '</div>' +
+        '<p class="font-label text-body-md text-on-surface"></p>';
+      bubble.querySelector('h3').textContent = name;
+      bubble.querySelector('p').textContent = msg;
+      list.prepend(bubble);
+      nameInput.value = '';
+      msgInput.value = '';
+    });
+  </script>
+
+
+</body></html>

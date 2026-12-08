@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 
+const NOTES = [261.63, 329.63, 392.0, 493.88, 587.33, 493.88, 392.0, 329.63];
+
 export function DynamicAudioIsland() {
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [audioError, setAudioError] = useState(false);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const intervalRef = useRef<number | null>(null);
   const noteIdxRef = useRef(0);
@@ -28,52 +32,47 @@ export function DynamicAudioIsland() {
     osc.stop(now + 1.65);
   };
 
-  const startAmbientChimes = () => {
-    try {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (!AudioCtx) return;
-      if (!audioCtxRef.current) {
-        audioCtxRef.current = new AudioCtx();
-      }
-      const ctx = audioCtxRef.current;
-      if (ctx.state === 'suspended') {
-        void ctx.resume();
-      }
-      stopAmbientChimes();
-      // Gentle warm major-9th arpeggio notes
-      const notes = [261.63, 329.63, 392.0, 493.88, 587.33, 493.88, 392.0, 329.63];
-      playNote(ctx, notes[noteIdxRef.current % notes.length]);
+  const startAmbientChimes = async () => {
+    const AudioCtx = window.AudioContext;
+    if (!AudioCtx) throw new Error('Web Audio unavailable');
+    const ctx = audioCtxRef.current ?? new AudioCtx();
+    audioCtxRef.current = ctx;
+    await ctx.resume();
+
+    const tick = () => {
+      if (ctx.state !== 'running') return;
+      playNote(ctx, NOTES[noteIdxRef.current % NOTES.length]);
       noteIdxRef.current += 1;
-      intervalRef.current = window.setInterval(() => {
-        if (audioCtxRef.current && audioCtxRef.current.state === 'running') {
-          playNote(audioCtxRef.current, notes[noteIdxRef.current % notes.length]);
-          noteIdxRef.current += 1;
-        }
-      }, 900);
-    } catch {
-      // Ignore Web Audio restrictions silently
-    }
+    };
+    tick();
+    intervalRef.current = window.setInterval(tick, 1800);
   };
 
   useEffect(() => {
     return () => {
       stopAmbientChimes();
       if (audioCtxRef.current) {
-        void audioCtxRef.current.close();
+        void audioCtxRef.current.close().catch(() => {});
       }
     };
   }, []);
 
-  const handleToggle = () => {
-    setIsPlaying((prev) => {
-      const next = !prev;
-      if (next) {
-        startAmbientChimes();
-      } else {
+  const handleToggle = async () => {
+    setBusy(true);
+    setAudioError(false);
+    try {
+      if (isPlaying) {
+        await audioCtxRef.current?.suspend();
         stopAmbientChimes();
+      } else {
+        await startAmbientChimes();
       }
-      return next;
-    });
+      setIsPlaying(!isPlaying);
+    } catch {
+      setAudioError(true);
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -95,7 +94,7 @@ export function DynamicAudioIsland() {
 
         <div className="flex flex-col leading-none pr-gutter-xs">
           <span className="font-label text-label-sm text-surface truncate max-w-[160px] sm:max-w-xs">
-            Kisah Sempurna — Mahalini
+            {audioError ? 'Audio unavailable' : 'Wedding Chimes'}
           </span>
         </div>
 
@@ -111,14 +110,18 @@ export function DynamicAudioIsland() {
 
         <button
           type="button"
-          onClick={handleToggle}
+          onClick={() => void handleToggle()}
+          disabled={busy}
           aria-label={isPlaying ? 'Pause wedding music' : 'Play wedding music'}
-          className="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-colors duration-state-change shrink-0 cursor-pointer"
+          className="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-colors duration-state-change shrink-0 cursor-pointer"
         >
           <span className="material-symbols-outlined text-body-md" aria-hidden="true">
             {isPlaying ? 'pause' : 'play_arrow'}
           </span>
         </button>
+        <span className="sr-only" role="status" aria-live="polite">
+          {audioError ? 'Audio unavailable' : isPlaying ? 'Wedding soundtrack playing' : 'Wedding soundtrack paused'}
+        </span>
       </div>
     </aside>
   );

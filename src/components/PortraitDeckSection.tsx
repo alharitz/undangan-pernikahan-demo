@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PORTRAIT_CARDS, WEDDING_IMAGES } from '../data/weddingData';
 import { PortraitImage } from './PortraitImage';
 
@@ -7,30 +7,39 @@ export function PortraitDeckSection() {
   const [exitingIndex, setExitingIndex] = useState<number | null>(null);
   const pointerStartXRef = useRef<number | null>(null);
   const didSwipeRef = useRef(false);
+  const exitTimer = useRef<number | undefined>(undefined);
 
   const total = PORTRAIT_CARDS.length;
+  useEffect(() => () => window.clearTimeout(exitTimer.current), []);
 
   const nextCard = () => {
-    if (exitingIndex !== null) return;
+    if (exitTimer.current !== undefined) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setActive((prev) => (prev + 1) % total);
+      return;
+    }
     setExitingIndex(active);
-    window.setTimeout(() => {
+    exitTimer.current = window.setTimeout(() => {
       setActive((prev) => (prev + 1) % total);
       setExitingIndex(null);
+      exitTimer.current = undefined;
     }, 220);
   };
 
   const prevCard = () => {
-    if (exitingIndex !== null) return;
+    if (exitTimer.current !== undefined) return;
     setActive((prev) => (prev - 1 + total) % total);
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
     pointerStartXRef.current = e.clientX;
     didSwipeRef.current = false;
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (pointerStartXRef.current === null) return;
+    if (!e.isPrimary || pointerStartXRef.current === null) return;
     const diff = e.clientX - pointerStartXRef.current;
     pointerStartXRef.current = null;
     if (diff < -35) {
@@ -95,7 +104,7 @@ export function PortraitDeckSection() {
       >
         {/* Atmospheric Photo Background with Olive Scrim & Mosaic */}
         <PortraitImage
-          src={WEDDING_IMAGES.portraitMaroon1}
+          src={WEDDING_IMAGES.kebaya}
           alt=""
           ariaHidden
           className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-15"
@@ -172,18 +181,20 @@ export function PortraitDeckSection() {
           <div
             onPointerDown={handlePointerDown}
             onPointerUp={handlePointerUp}
+            onPointerCancel={() => { pointerStartXRef.current = null; }}
             onClick={handleDeckClick}
             role="region"
             aria-label="Pre-wedding photo card deck"
-            className="relative w-[264px] sm:w-[300px] md:w-[340px] h-[370px] sm:h-[416px] md:h-[460px] mx-auto cursor-grab active:cursor-grabbing select-none"
+            className="relative w-[264px] max-w-[calc(100%_-_20px)] sm:w-[300px] md:w-[340px] h-[370px] sm:h-[416px] md:h-[460px] mx-auto touch-pan-y cursor-grab active:cursor-grabbing select-none"
           >
             {PORTRAIT_CARDS.map((card, i) => (
               <figure
                 key={card.id}
                 style={getCardStyle(i)}
+                aria-hidden={i !== active}
                 className="deck-card absolute inset-0 rounded-lg overflow-hidden border-4 border-surface shadow-2xl bg-surface p-gutter-xs flex flex-col"
               >
-                <div className="w-full flex-1 overflow-hidden border border-accent/60 rounded-sm">
+                <div className="w-full min-h-0 flex-1 overflow-hidden border border-accent/60 rounded-sm">
                   <PortraitImage
                     src={card.src}
                     alt={card.alt}
@@ -203,20 +214,20 @@ export function PortraitDeckSection() {
               type="button"
               onClick={prevCard}
               aria-label="Previous photo card"
-              className="w-10 h-10 rounded-full border border-on-secondary/40 text-on-secondary flex items-center justify-center hover:bg-primary transition-colors duration-state-change cursor-pointer"
+              className="w-11 h-11 rounded-full border border-on-secondary/40 text-on-secondary flex items-center justify-center hover:bg-primary transition-colors duration-state-change cursor-pointer"
             >
               <span className="material-symbols-outlined text-headline-md" aria-hidden="true">
                 arrow_back
               </span>
             </button>
-            <span className="font-label text-label-sm uppercase tracking-widest text-on-secondary tabular-nums">
+            <span role="status" className="font-label text-label-sm uppercase tracking-widest text-on-secondary tabular-nums">
               {active + 1} / {total}
             </span>
             <button
               type="button"
               onClick={nextCard}
               aria-label="Next photo card"
-              className="w-10 h-10 rounded-full border border-on-secondary/40 text-on-secondary flex items-center justify-center hover:bg-primary transition-colors duration-state-change cursor-pointer"
+              className="w-11 h-11 rounded-full border border-on-secondary/40 text-on-secondary flex items-center justify-center hover:bg-primary transition-colors duration-state-change cursor-pointer"
             >
               <span className="material-symbols-outlined text-headline-md" aria-hidden="true">
                 arrow_forward

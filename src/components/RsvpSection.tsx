@@ -1,4 +1,7 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { useState, type FormEvent } from 'react';
+import { readStored, storeLocal } from '../data/localStorage';
+import { useLocalDraft } from '../data/useLocalDraft';
+import { WEDDING } from '../data/weddingData';
 
 interface SavedRsvp {
   name: string;
@@ -7,45 +10,34 @@ interface SavedRsvp {
 }
 
 const RSVP_STORAGE_KEY = 'pt_wedding_rsvp_v1';
+const RSVP_DRAFT_KEY = 'pt_wedding_rsvp_draft_v1';
 
 export function RsvpSection() {
-  const [name, setName] = useState('');
-  const [guests, setGuests] = useState(1);
-  const [attendance, setAttendance] = useState<'yes' | 'no'>('yes');
-  const [submitted, setSubmitted] = useState<SavedRsvp | null>(null);
-
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(RSVP_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as SavedRsvp;
-        if (parsed.name) {
-          setName(parsed.name);
-          setGuests(parsed.guests || 1);
-          setAttendance(parsed.attendance || 'yes');
-          setSubmitted(parsed);
-        }
-      }
-    } catch {
-      // Ignore storage read error
-    }
-  }, []);
+  const [submitted, setSubmitted] = useState(() => readStored<SavedRsvp | null>(RSVP_STORAGE_KEY, null));
+  const [draft, setDraft] = useLocalDraft(RSVP_DRAFT_KEY, {
+    name: submitted?.name ?? '',
+    guests: String(submitted?.guests || 1),
+    attendance: submitted?.attendance ?? 'yes',
+  });
+  const { name, guests, attendance } = draft;
+  const [feedback, setFeedback] = useState('');
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const trimmed = name.trim();
-    if (!trimmed) return;
+    if (!trimmed) {
+      setFeedback('Enter your name to send an RSVP.');
+      return;
+    }
     const payload: SavedRsvp = {
       name: trimmed,
-      guests: attendance === 'yes' ? Math.min(5, Math.max(1, guests)) : 0,
+      guests: attendance === 'yes' ? Number(guests) : 0,
       attendance,
     };
     setSubmitted(payload);
-    try {
-      localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(payload));
-    } catch {
-      // Ignore storage write error
-    }
+    setFeedback(storeLocal(RSVP_STORAGE_KEY, payload)
+      ? 'Your response is saved on this device.'
+      : 'Your response is available until this page is closed.');
   };
 
   return (
@@ -98,12 +90,12 @@ export function RsvpSection() {
           <use href="#calligraphy-flourish" />
         </svg>
         <p className="font-body text-body-lg italic text-on-surface-variant text-center text-pretty max-w-md mb-gutter-lg">
-          Please kindly register your attendance before December 10, 2026
+          Please confirm your attendance before {WEDDING.rsvpDeadline}.
         </p>
 
         <form
           onSubmit={handleSubmit}
-          className="w-full bg-tertiary text-on-tertiary p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md shadow-lg border-2 border-accent/40"
+          className="w-full bg-tertiary text-on-tertiary p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md shadow-lg border-2 border-accent/40 [&_input:not([type=radio])]:min-h-11 [&_button]:min-h-11"
         >
           <label className="flex flex-col gap-gutter-xs">
             <span className="font-title text-title-md text-on-tertiary">Name</span>
@@ -112,22 +104,24 @@ export function RsvpSection() {
               name="name"
               required
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => setDraft({ ...draft, name: e.target.value })}
               placeholder="Your full name"
               className="w-full bg-surface text-on-surface border border-outline/40 rounded-none px-gutter-sm py-gutter-sm font-label text-body-md placeholder:text-outline focus:border-primary focus:outline-none"
             />
           </label>
 
           <label className="flex flex-col gap-gutter-xs">
-            <span className="font-title text-title-md text-on-tertiary">Number of Guest</span>
+            <span className="font-title text-title-md text-on-tertiary">Number of Guests</span>
             <input
               type="number"
               name="guests"
               min={1}
               max={5}
               value={guests}
-              onChange={(e) => setGuests(Number(e.target.value))}
-              className="w-full bg-surface text-on-surface border border-outline/40 rounded-none px-gutter-sm py-gutter-sm font-label text-body-md tabular-nums focus:border-primary focus:outline-none"
+              onChange={(e) => setDraft({ ...draft, guests: e.target.value })}
+              required={attendance === 'yes'}
+              disabled={attendance === 'no'}
+              className="w-full bg-surface text-on-surface border border-outline/40 rounded-none px-gutter-sm py-gutter-sm font-label text-body-md tabular-nums focus:border-primary focus:outline-none disabled:opacity-60"
             />
           </label>
 
@@ -141,7 +135,7 @@ export function RsvpSection() {
                 name="attendance"
                 value="yes"
                 checked={attendance === 'yes'}
-                onChange={() => setAttendance('yes')}
+                onChange={() => setDraft({ ...draft, attendance: 'yes' })}
                 className="accent-primary w-4 h-4"
               />
               <span className="font-title text-body-lg text-on-tertiary">Yes, I will attend</span>
@@ -152,7 +146,7 @@ export function RsvpSection() {
                 name="attendance"
                 value="no"
                 checked={attendance === 'no'}
-                onChange={() => setAttendance('no')}
+                onChange={() => setDraft({ ...draft, attendance: 'no' })}
                 className="accent-primary w-4 h-4"
               />
               <span className="font-title text-body-lg text-on-tertiary">Sorry, I cannot attend</span>
@@ -166,14 +160,17 @@ export function RsvpSection() {
             <span>Send RSVP</span>
           </button>
 
-          {submitted && (
-            <p className="font-label text-label-sm text-on-tertiary text-center" role="status">
-              Thank you, {submitted.name}!{' '}
-              {submitted.attendance === 'yes'
-                ? `Your attendance for ${submitted.guests} guest${submitted.guests > 1 ? 's' : ''} has been recorded.`
-                : 'Your response has been recorded. We will miss you!'}
-            </p>
-          )}
+          <div className="font-label text-label-sm text-on-tertiary text-center empty:sr-only" role="status">
+            {submitted && (
+              <p>
+                Thank you, {submitted.name}!{' '}
+                {submitted.attendance === 'yes'
+                  ? `RSVP confirmed for ${submitted.guests} guest${submitted.guests === 1 ? '' : 's'}.`
+                  : 'We will miss you!'}
+              </p>
+            )}
+            {feedback && <p>{feedback}</p>}
+          </div>
         </form>
       </div>
     </section>

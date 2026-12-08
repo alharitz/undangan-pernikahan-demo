@@ -1,27 +1,26 @@
 import { useState } from 'react';
+import { WEDDING } from '../data/weddingData';
 
 interface PortraitImageProps {
   src: string;
   alt: string;
   className?: string;
   ariaHidden?: boolean;
+  priority?: boolean;
 }
 
-export function PortraitImage({ src, alt, className = '', ariaHidden = false }: PortraitImageProps) {
-  const [hasError, setHasError] = useState(false);
+export function PortraitImage({ src, alt, className = '', ariaHidden = false, priority = false }: PortraitImageProps) {
+  const [failedSource, setFailedSource] = useState('');
 
-  if (hasError) {
+  if (failedSource === src) {
     return (
       <div
-        className={`${className} bg-gradient-to-br from-primary via-primary-container to-secondary flex flex-col items-center justify-center text-accent/90 p-4`}
+        className={`${className} bg-mosaic-burgundy bg-primary grid place-items-center text-accent/80`}
         aria-hidden={ariaHidden || undefined}
+        role={ariaHidden ? undefined : 'img'}
+        aria-label={ariaHidden ? undefined : 'Photo unavailable'}
       >
-        <span className="font-display text-headline-lg-mobile select-none">P &amp; T</span>
-        {!ariaHidden && alt && (
-          <span className="font-body text-body-md italic text-on-primary/80 text-center mt-1 max-w-xs">
-            {alt}
-          </span>
-        )}
+        {!ariaHidden && <span aria-hidden="true" className="font-display text-headline-lg-mobile select-none">{WEDDING.initials}</span>}
       </div>
     );
   }
@@ -32,7 +31,10 @@ export function PortraitImage({ src, alt, className = '', ariaHidden = false }: 
       alt={ariaHidden ? '' : alt}
       aria-hidden={ariaHidden || undefined}
       referrerPolicy="no-referrer"
-      onError={() => setHasError(true)}
+      onError={() => setFailedSource(src)}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : 'auto'}
+      decoding="async"
       className={className}
     />
   );

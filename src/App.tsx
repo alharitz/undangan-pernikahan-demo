@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ClosingBanner } from './components/ClosingBanner';
 import { DynamicAudioIsland } from './components/DynamicAudioIsland';
 import { Footer } from './components/Footer';
@@ -13,53 +13,41 @@ import { SvgSprites } from './components/SvgSprites';
 import { VenueSection } from './components/VenueSection';
 import { WishesChatSection } from './components/WishesChatSection';
 import { WishToast } from './components/WishToast';
-import { INITIAL_TOAST_MESSAGES, INITIAL_WISHES, WishMessage } from './data/weddingData';
+import { readStored, storeLocal } from './data/localStorage';
+import { INITIAL_TOAST_MESSAGES, INITIAL_WISHES, type WishMessage } from './data/weddingData';
 
 const WISHES_STORAGE_KEY = 'pt_wedding_wishes_v1';
 
 export default function App() {
-  const [scrollDeg, setScrollDeg] = useState(0);
+  const pageRef = useRef<HTMLDivElement>(null);
   const [customWishes, setCustomWishes] = useState<WishMessage[]>(() => {
-    try {
-      const raw = localStorage.getItem(WISHES_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as WishMessage[];
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch {
-      // Ignore storage error
-    }
-    return [];
+    const saved = readStored<WishMessage[]>(WISHES_STORAGE_KEY, []);
+    return Array.isArray(saved) ? saved : [];
   });
 
-  const wishes = useMemo(() => [...customWishes, ...INITIAL_WISHES], [customWishes]);
-
-  const toastMessages = useMemo(() => {
-    const extra = customWishes.map((w) => `${w.sender}: ${w.message}`);
-    return [...extra, ...INITIAL_TOAST_MESSAGES];
-  }, [customWishes]);
+  const wishes = [...customWishes, ...INITIAL_WISHES];
+  const toastMessages = [
+    ...customWishes.map((wish) => `${wish.sender}: ${wish.message}`),
+    ...INITIAL_TOAST_MESSAGES,
+  ];
 
   const handleAddWish = (sender: string, message: string) => {
     const newWish: WishMessage = {
-      id: `custom-${Date.now()}`,
+      id: `custom-${Date.now()}-${customWishes.length}`,
       sender,
       time: 'Baru saja',
       message,
       tone: 'primary',
     };
-    setCustomWishes((prev) => {
-      const updated = [newWish, ...prev];
-      try {
-        localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(updated));
-      } catch {
-        // Ignore storage error
-      }
-      return updated;
-    });
+    const updated = [newWish, ...customWishes];
+    setCustomWishes(updated);
+    return storeLocal(WISHES_STORAGE_KEY, updated);
   };
 
   useEffect(() => {
-    const reveals = document.querySelectorAll('.reveal-on-scroll');
+    const page = pageRef.current;
+    if (!page) return;
+    const reveals = page.querySelectorAll('.reveal-on-scroll');
     let observer: IntersectionObserver | null = null;
 
     if ('IntersectionObserver' in window) {
@@ -72,27 +60,41 @@ export default function App() {
             }
           });
         },
-        { threshold: 0.12 }
+        { rootMargin: '0px 0px -24px' }
       );
       reveals.forEach((el) => observer?.observe(el));
     } else {
       reveals.forEach((el) => el.classList.add('is-visible'));
     }
 
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    const resetOrnament = () => {
+      if (!motion.matches) return;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      page.style.removeProperty('--ornament-turn');
+    };
     const handleScroll = () => {
-      const y = window.scrollY || 0;
-      setScrollDeg((y * 0.03) % 12);
+      if (frame || motion.matches) return;
+      frame = requestAnimationFrame(() => {
+        page.style.setProperty('--ornament-turn', `${Math.sin(window.scrollY / 300) * 6}deg`);
+        frame = 0;
+      });
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    motion.addEventListener('change', resetOrnament);
     return () => {
       observer?.disconnect();
+      cancelAnimationFrame(frame);
       window.removeEventListener('scroll', handleScroll);
+      motion.removeEventListener('change', resetOrnament);
     };
   }, []);
 
   return (
-    <div className="min-h-screen w-full bg-primary relative flex flex-col overflow-x-hidden">
+    <div ref={pageRef} className="min-h-screen w-full bg-primary relative flex flex-col overflow-x-clip">
       <SvgSprites />
 
       {/* Floating Ambient Golden Petals */}
@@ -112,17 +114,17 @@ export default function App() {
       <Navbar />
       <main>
         <HeroSection />
-        <VenueSection scrollDeg={scrollDeg} />
+        <VenueSection />
         <GiftSection />
         <StorySection />
         <PortraitDeckSection />
         <RsvpSection />
         <ClosingBanner />
         <WishesChatSection wishes={wishes} onAddWish={handleAddWish} />
+        <WishToast messages={toastMessages} />
         <ShareMomentsSection />
       </main>
       <Footer />
-      <WishToast messages={toastMessages} />
     </div>
   );
 }

@@ -19,9 +19,8 @@ export function WishToast({ messages }: WishToastProps) {
 
   return (
     <div
-      className="fixed bottom-gutter-md right-gutter-md z-40 max-w-[260px] bg-surface text-on-surface border border-primary/25 rounded-md p-gutter-sm shadow-lg flex items-center gap-gutter-sm"
-      role="status"
-      aria-live="polite"
+      className="pointer-events-none mx-page-margin my-gutter-sm flex w-fit max-w-[260px] items-center gap-gutter-sm rounded-md border border-primary/25 bg-surface p-gutter-sm text-on-surface shadow-lg md:fixed md:bottom-gutter-md md:right-gutter-md md:z-30 md:m-0 motion-reduce:hidden"
+      aria-hidden="true"
     >
       <span className="material-symbols-outlined text-primary text-headline-md shrink-0" aria-hidden="true">
         favorite

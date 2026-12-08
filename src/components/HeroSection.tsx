@@ -1,18 +1,27 @@
-import { WEDDING_IMAGES } from '../data/weddingData';
+import { WEDDING, WEDDING_IMAGES } from '../data/weddingData';
 import { PortraitImage } from './PortraitImage';
 
 export function HeroSection() {
+  const ribbon = [
+    `The Wedding of ${WEDDING.couple}`,
+    `${WEDDING.day}, ${WEDDING.date}`,
+    `${WEDDING.venue}, Jakarta`,
+    'Forever & Always',
+  ];
+
   return (
     <>
       <section
         id="home"
-        aria-label="Pre-Wedding Film"
-        className="relative w-full h-[340px] sm:h-[420px] md:h-[520px] bg-secondary overflow-hidden"
+        aria-labelledby="couple-name"
+        className="relative w-full h-[380px] sm:h-[450px] md:h-[560px] bg-secondary overflow-hidden"
       >
         <PortraitImage
-          src={WEDDING_IMAGES.portraitClosing}
-          alt="Putri and Teddy pre-wedding film preview"
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none animate-ken-burns"
+          src={WEDDING_IMAGES.couple}
+          alt=""
+          ariaHidden
+          priority
+          className="absolute inset-0 w-full h-full object-cover object-[center_38%] pointer-events-none animate-ken-burns"
         />
 
         {/* Corner Gold Filigree & Twinkling Sparkles */}
@@ -45,21 +54,15 @@ export function HeroSection() {
           <use href="#gold-sparkle" />
         </svg>
 
-        <div className="absolute inset-0 bg-primary/45 flex flex-col items-center justify-end text-center p-gutter-lg md:p-gutter-xl gap-gutter-xs">
-          <span className="inline-flex items-center gap-gutter-xs bg-on-surface/75 text-surface border border-accent/50 rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase tracking-widest">
-            <span className="material-symbols-outlined text-body-md text-accent" aria-hidden="true">
-              movie
-            </span>
-            <span>Pre-Wedding Film</span>
-          </span>
+        <div className="absolute inset-0 bg-linear-to-t from-primary via-primary/45 to-primary/10 flex flex-col items-center justify-end text-center p-gutter-lg md:p-gutter-xl gap-gutter-sm">
           <svg viewBox="0 0 240 32" className="w-44 h-6 text-accent/90" aria-hidden="true">
             <use href="#calligraphy-flourish" />
           </svg>
-          <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-primary">
-            Putri &amp; Teddy
+          <h1 id="couple-name" className="font-display text-[clamp(2.6rem,8vw,4.5rem)] leading-tight text-on-primary">
+            {WEDDING.couple}
           </h1>
           <p className="font-body text-body-lg italic text-on-primary/90">
-            December 12, 2026 • Jakarta Selatan
+            {WEDDING.date} · {WEDDING.city}
           </p>
         </div>
       </section>
@@ -70,22 +73,15 @@ export function HeroSection() {
         aria-hidden="true"
       >
         <div className="animate-ribbon inline-flex items-center gap-gutter-lg font-body text-body-lg italic tracking-wider">
-          <span>The Wedding of Putri &amp; Teddy</span>
-          <span>✦</span>
-          <span>Saturday, December 12, 2026</span>
-          <span>✦</span>
-          <span>Aldevco Octagon Building, Jakarta</span>
-          <span>✦</span>
-          <span>Forever &amp; Always</span>
-          <span>✦</span>
-          <span>The Wedding of Putri &amp; Teddy</span>
-          <span>✦</span>
-          <span>Saturday, December 12, 2026</span>
-          <span>✦</span>
-          <span>Aldevco Octagon Building, Jakarta</span>
-          <span>✦</span>
-          <span>Forever &amp; Always</span>
-          <span>✦</span>
+          {[0, 1].map((copy) => (
+            <span key={copy} className="inline-flex items-center gap-gutter-lg">
+              {ribbon.map((label) => (
+                <span key={label} className="inline-flex items-center gap-gutter-lg">
+                  {label}<span>✦</span>
+                </span>
+              ))}
+            </span>
+          ))}
         </div>
       </div>
 

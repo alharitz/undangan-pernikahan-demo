@@ -1,23 +1,30 @@
-import { FormEvent, useState } from 'react';
-import { WishMessage } from '../data/weddingData';
+import { useRef, useState, type FormEvent } from 'react';
+import { useLocalDraft } from '../data/useLocalDraft';
+import { WEDDING, type WishMessage } from '../data/weddingData';
 
 interface WishesChatSectionProps {
   wishes: WishMessage[];
-  onAddWish: (name: string, message: string) => void;
+  onAddWish: (name: string, message: string) => boolean;
 }
 
 export function WishesChatSection({ wishes, onAddWish }: WishesChatSectionProps) {
-  const [name, setName] = useState('');
-  const [message, setMessage] = useState('');
+  const [draft, setDraft] = useLocalDraft('pt_wedding_wish_draft_v1', { name: '', message: '' });
+  const { name, message } = draft;
+  const [feedback, setFeedback] = useState('');
+  const feedRef = useRef<HTMLDivElement>(null);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const trimmedName = name.trim();
     const trimmedMsg = message.trim();
-    if (!trimmedName || !trimmedMsg) return;
-    onAddWish(trimmedName, trimmedMsg);
-    setName('');
-    setMessage('');
+    if (!trimmedName || !trimmedMsg) {
+      setFeedback('Enter your name and a message to send a wish.');
+      return;
+    }
+    const saved = onAddWish(trimmedName, trimmedMsg);
+    setDraft({ name: '', message: '' });
+    setFeedback(saved ? 'Your wish was added.' : 'Your wish is visible until this page is closed.');
+    feedRef.current?.scrollTo(0, 0);
   };
 
   return (
@@ -70,23 +77,20 @@ export function WishesChatSection({ wishes, onAddWish }: WishesChatSectionProps)
           <header className="bg-primary text-on-primary px-gutter-md py-gutter-sm flex items-center justify-between">
             <div className="flex items-center gap-gutter-sm">
               <div className="w-9 h-9 rounded-full bg-surface text-primary flex items-center justify-center font-display text-title-md shrink-0">
-                PT
+                {WEDDING.initials}
               </div>
               <div>
-                <h2 className="font-label text-label-lg text-on-primary">Putri &amp; Teddy Wedding Group</h2>
+                <h2 className="font-label text-label-lg text-on-primary">{WEDDING.couple} Wedding Group</h2>
                 <p className="font-label text-label-sm text-on-primary/80 tabular-nums">
-                  {wishes.length + 4} guests online
+                  {wishes.length} wishes
                 </p>
               </div>
             </div>
-            <span className="font-label text-label-sm bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs rounded-full whitespace-nowrap shrink-0">
-              Live Chat
-            </span>
           </header>
 
           {/* Scrollable Chat Bubble Feed */}
-          <div className="bg-mosaic-ivory bg-surface-variant/60 h-[440px] md:h-[500px] overflow-y-auto relative p-gutter-md">
-            <div className="flex flex-col gap-gutter-sm">
+          <div ref={feedRef} className="bg-mosaic-ivory bg-surface-variant/60 h-[440px] md:h-[500px] overflow-y-auto relative p-gutter-md">
+            <div className="flex flex-col gap-gutter-sm [overflow-wrap:anywhere]">
               {wishes.map((item) =>
                 item.isCouple ? (
                   <article
@@ -126,12 +130,13 @@ export function WishesChatSection({ wishes, onAddWish }: WishesChatSectionProps)
           {/* Chat Input Bar */}
           <form
             onSubmit={handleSubmit}
-            className="bg-surface border-t border-outline/30 p-gutter-sm flex flex-col sm:flex-row gap-gutter-sm items-stretch sm:items-center"
+            className="bg-surface border-t border-outline/30 p-gutter-sm flex flex-col sm:flex-row gap-gutter-sm items-stretch sm:items-center [&_input]:min-h-11 [&_button]:min-h-11"
           >
             <input
               type="text"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => setDraft({ ...draft, name: e.target.value })}
+              maxLength={80}
               required
               placeholder="Your name"
               aria-label="Your name"
@@ -140,11 +145,12 @@ export function WishesChatSection({ wishes, onAddWish }: WishesChatSectionProps)
             <input
               type="text"
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={(e) => setDraft({ ...draft, message: e.target.value })}
+              maxLength={500}
               required
               placeholder="Type your wishes & prayer..."
               aria-label="Your wish and prayer"
-              className="flex-1 bg-surface-variant/60 text-on-surface border border-outline/30 rounded-full px-gutter-md py-gutter-xs font-label text-body-md placeholder:text-on-surface-variant focus:border-primary focus:outline-none"
+              className="min-w-0 flex-1 bg-surface-variant/60 text-on-surface border border-outline/30 rounded-full px-gutter-md py-gutter-xs font-label text-body-md placeholder:text-on-surface-variant focus:border-primary focus:outline-none"
             />
             <button
               type="submit"
@@ -153,6 +159,9 @@ export function WishesChatSection({ wishes, onAddWish }: WishesChatSectionProps)
               <span>Send</span>
             </button>
           </form>
+          <p role="status" className="bg-surface px-gutter-md pb-gutter-sm font-label text-label-sm empty:sr-only">
+            {feedback}
+          </p>
         </div>
       </section>
 

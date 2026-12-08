@@ -1,19 +1,10 @@
 import { useState } from 'react';
+import { useCopy } from '../data/useCopy';
+import { WEDDING } from '../data/weddingData';
 
 export function GiftSection() {
   const [showDetails, setShowDetails] = useState(false);
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyAccount = async () => {
-    try {
-      await navigator.clipboard.writeText('5240889102');
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
-    } catch {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
-    }
-  };
+  const { status, copy } = useCopy();
 
   return (
     <>
@@ -70,19 +61,23 @@ export function GiftSection() {
 
             {showDetails && (
               <div className="w-full border-t border-outline/30 pt-gutter-md flex flex-col items-center gap-gutter-sm text-center">
-                <p className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">Bank BCA</p>
-                <p className="font-label text-label-lg text-on-surface tabular-nums">5240 8891 02</p>
-                <p className="font-body text-body-lg text-on-surface-variant">a.n. Putri Maharani</p>
+                <p className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">{WEDDING.gift.bank}</p>
+                <p className="font-label text-label-lg text-on-surface tabular-nums">{WEDDING.gift.displayNumber}</p>
+                <p className="font-body text-body-lg text-on-surface-variant">a.n. {WEDDING.gift.recipient}</p>
                 <button
                   type="button"
-                  onClick={handleCopyAccount}
+                  onClick={() => void copy(WEDDING.gift.account)}
                   className="mt-gutter-xs inline-flex items-center gap-gutter-xs bg-primary text-on-primary rounded-sm px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                    {copied ? 'check' : 'content_copy'}
+                    {status === 'copied' ? 'check' : 'content_copy'}
                   </span>
-                  <span>{copied ? 'Account Number Copied' : 'Copy Account Number'}</span>
+                  <span>Copy Account Number</span>
                 </button>
+                <p role="status" className="font-label text-label-sm empty:sr-only">
+                  {status === 'copied' && 'Account number copied.'}
+                  {status === 'failed' && 'Copy unavailable. Select the account number to copy it manually.'}
+                </p>
               </div>
             )}
           </article>

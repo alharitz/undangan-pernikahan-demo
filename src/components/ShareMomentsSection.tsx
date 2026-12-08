@@ -1,5 +1,6 @@
-import { ChangeEvent, useState } from 'react';
-import { PORTRAIT_CARDS } from '../data/weddingData';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { PHOTO_CREDIT, PORTRAIT_CARDS, WEDDING } from '../data/weddingData';
+import { useLocalDraft } from '../data/useLocalDraft';
 import { PortraitImage } from './PortraitImage';
 
 interface SharedMoment {
@@ -10,39 +11,65 @@ interface SharedMoment {
 }
 
 export function ShareMomentsSection() {
-  const [albumOpen, setAlbumOpen] = useState(false);
-  const [guestName, setGuestName] = useState('');
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const addedPhotos = useRef<SharedMoment[]>([]);
+  const [guestName, setGuestName] = useLocalDraft('pt_wedding_album_name_v1', '');
+  const [feedback, setFeedback] = useState('');
+  const [qrImage, setQrImage] = useState('');
   const [guestPhotos, setGuestPhotos] = useState<SharedMoment[]>(() =>
     PORTRAIT_CARDS.slice(0, 2).map((c) => ({
       id: `featured-${c.id}`,
       src: c.src,
       caption: c.caption,
-      author: 'Putri & Teddy',
+      author: PHOTO_CREDIT.author,
     }))
   );
 
-  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files || files.length === 0) return;
+  useEffect(() => {
+    const albumUrl = new URL('#share-album', window.location.href);
+    let active = true;
+    void import('qrcode')
+      .then(({ toDataURL }) => toDataURL(albumUrl.href, {
+        width: 192,
+        color: { dark: '#4A0407', light: '#F9F7F1' },
+      }))
+      .then((image) => { if (active) setQrImage(image); })
+      .catch(() => { /* The album button remains available. */ });
 
-    Array.from(files).forEach((file) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === 'string') {
-          setGuestPhotos((prev) => [
-            {
-              id: `${Date.now()}-${file.name}`,
-              src: reader.result as string,
-              caption: file.name.replace(/\.[^/.]+$/, ''),
-              author: guestName.trim() || 'Wedding Guest',
-            },
-            ...prev,
-          ]);
-        }
-      };
-      reader.readAsDataURL(file);
-    });
+    return () => {
+      active = false;
+      addedPhotos.current.forEach((photo) => URL.revokeObjectURL(photo.src));
+      addedPhotos.current = [];
+    };
+  }, []);
+
+  const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
     e.target.value = '';
+    const author = guestName.trim() || 'Wedding Guest';
+    const candidates = await Promise.all(files.map(async (file) => {
+      if (!file.type.startsWith('image/')) return null;
+      const src = URL.createObjectURL(file);
+      const preview = new Image();
+      preview.src = src;
+      try {
+        await preview.decode();
+      } catch {
+        URL.revokeObjectURL(src);
+        return null;
+      }
+      return { id: src, src, caption: file.name.replace(/\.[^/.]+$/, ''), author };
+    }));
+    const photos = candidates.filter((photo) => photo !== null);
+    addedPhotos.current.push(...photos);
+    setGuestPhotos((current) => [...photos, ...current]);
+    const count = photos.length;
+    const skipped = files.length - count;
+    setFeedback([
+      count ? `${count} photo${count === 1 ? '' : 's'} added for this visit.` : '',
+      skipped ? `${skipped} file${skipped === 1 ? '' : 's'} could not be opened as photos.` : '',
+    ].filter(Boolean).join(' '));
   };
 
   return (
@@ -79,59 +106,22 @@ export function ShareMomentsSection() {
             </svg>
           </div>
           <p className="font-body text-body-lg italic text-on-primary/90 text-pretty max-w-md">
-            Captured a candid smile or joyful memory during our wedding? Scan the QR code or tap the link below to
-            upload your photos to our shared album.
+            {qrImage && 'Scan the QR code for the album link. '}
+            Choose photos to preview them in the demo album.
           </p>
 
-          {/* Framed SVG QR Code Card */}
+          {/* Framed album link */}
           <div className="bg-surface text-on-surface p-gutter-md rounded-md border-2 border-accent shadow-xl flex flex-col items-center gap-gutter-sm">
-            <svg viewBox="0 0 120 120" className="w-36 h-36" role="img" aria-label="QR Code to upload wedding photos">
-              <rect width="120" height="120" fill="#F9F7F1" />
-              <rect x="10" y="10" width="28" height="28" fill="none" stroke="#4A0407" strokeWidth="4" />
-              <rect x="18" y="18" width="12" height="12" fill="#4A0407" />
-              <rect x="82" y="10" width="28" height="28" fill="none" stroke="#4A0407" strokeWidth="4" />
-              <rect x="90" y="18" width="12" height="12" fill="#4A0407" />
-              <rect x="10" y="82" width="28" height="28" fill="none" stroke="#4A0407" strokeWidth="4" />
-              <rect x="18" y="90" width="12" height="12" fill="#4A0407" />
-              <g fill="#1B1C19">
-                <rect x="46" y="12" width="6" height="6" />
-                <rect x="58" y="12" width="6" height="6" />
-                <rect x="70" y="18" width="6" height="6" />
-                <rect x="46" y="26" width="6" height="6" />
-                <rect x="64" y="26" width="6" height="6" />
-                <rect x="52" y="38" width="6" height="6" />
-                <rect x="12" y="48" width="6" height="6" />
-                <rect x="24" y="54" width="6" height="6" />
-                <rect x="38" y="48" width="6" height="6" />
-                <rect x="50" y="52" width="10" height="10" fill="#4A0407" />
-                <rect x="66" y="50" width="6" height="6" />
-                <rect x="82" y="48" width="6" height="6" />
-                <rect x="98" y="52" width="6" height="6" />
-                <rect x="16" y="66" width="6" height="6" />
-                <rect x="32" y="68" width="6" height="6" />
-                <rect x="48" y="70" width="6" height="6" />
-                <rect x="68" y="68" width="6" height="6" />
-                <rect x="88" y="66" width="6" height="6" />
-                <rect x="102" y="72" width="6" height="6" />
-                <rect x="48" y="84" width="6" height="6" />
-                <rect x="62" y="84" width="6" height="6" />
-                <rect x="78" y="84" width="6" height="6" />
-                <rect x="96" y="84" width="6" height="6" />
-                <rect x="54" y="98" width="6" height="6" />
-                <rect x="72" y="98" width="6" height="6" />
-                <rect x="88" y="98" width="6" height="6" />
-                <rect x="102" y="100" width="6" height="6" />
-              </g>
-            </svg>
+            {qrImage && <img src={qrImage} width={144} height={144} alt="QR code for the wedding album section" />}
             <button
               type="button"
-              onClick={() => setAlbumOpen(true)}
-              className="inline-flex items-center gap-gutter-xs bg-primary text-on-primary rounded-sm px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change cursor-pointer"
+              onClick={() => dialogRef.current?.showModal()}
+              className="inline-flex min-h-11 items-center gap-gutter-xs bg-primary text-on-primary rounded-sm px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change cursor-pointer"
             >
               <span className="material-symbols-outlined text-body-md" aria-hidden="true">
                 add_a_photo
               </span>
-              <span>Upload Photos to Album</span>
+              <span>Open Demo Album</span>
             </button>
           </div>
         </div>
@@ -141,74 +131,73 @@ export function ShareMomentsSection() {
       <div className="bg-mosaic-tile-band h-3 w-full border-t border-accent/40" aria-hidden="true" />
 
       {/* Shared Wedding Album Modal */}
-      {albumOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-on-surface/75 flex items-center justify-center p-gutter-md"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="shared-album-title"
-        >
-          <div className="bg-surface text-on-surface border-2 border-accent rounded-lg max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-            <header className="bg-primary text-on-primary px-gutter-md py-gutter-sm flex items-center justify-between">
-              <div>
-                <h3 id="shared-album-title" className="font-headline text-headline-md text-on-primary">
-                  Shared Wedding Album
-                </h3>
-                <p className="font-label text-label-sm text-on-primary/80">
-                  Putri &amp; Teddy • December 12, 2026
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setAlbumOpen(false)}
-                aria-label="Close shared album"
-                className="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center hover:bg-secondary transition-colors cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
-                  close
+      <dialog
+        ref={dialogRef}
+        className="album-dialog m-auto w-[calc(100%_-_2rem)] max-w-2xl overflow-visible bg-transparent"
+        aria-labelledby="shared-album-title"
+      >
+        <div className="bg-surface text-on-surface border-2 border-accent rounded-lg w-full max-h-[85dvh] flex flex-col shadow-2xl overflow-hidden">
+          <header className="bg-primary text-on-primary px-gutter-md py-gutter-sm flex items-center justify-between">
+            <div>
+              <h3 id="shared-album-title" className="font-headline text-headline-md text-on-primary">
+                Shared Wedding Album
+              </h3>
+              <p className="font-label text-label-sm text-on-primary/80">
+                {WEDDING.couple} · {WEDDING.date}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => dialogRef.current?.close()}
+              autoFocus
+              aria-label="Close shared album"
+              className="w-11 h-11 shrink-0 rounded-full bg-primary-container text-on-primary flex items-center justify-center hover:bg-secondary transition-colors cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
+                close
+              </span>
+            </button>
+          </header>
+
+          <div className="p-gutter-md overflow-y-auto flex-1 flex flex-col gap-gutter-md">
+            <div className="bg-surface-variant/60 border border-accent/40 rounded-sm p-gutter-md flex flex-col sm:flex-row gap-gutter-sm items-stretch sm:items-center">
+              <input
+                type="text"
+                value={guestName}
+                onChange={(e) => setGuestName(e.target.value)}
+                placeholder="Your name (optional)"
+                aria-label="Your name for photo credit"
+                className="sm:w-44 bg-surface text-on-surface border border-outline/40 rounded-sm px-gutter-sm py-gutter-xs font-label text-body-md focus:border-primary focus:outline-none"
+              />
+              <button type="button" onClick={() => fileInputRef.current?.click()} className="inline-flex min-h-11 items-center justify-center gap-gutter-xs bg-primary text-on-primary rounded-sm px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-primary-container transition-colors cursor-pointer">
+                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                  upload
                 </span>
+                <span>Choose Photos from Device</span>
               </button>
-            </header>
+              <input ref={fileInputRef} type="file" accept="image/*" multiple onChange={(event) => void handleFileChange(event)} hidden />
+            </div>
+            <p role="status" className="font-label text-label-sm empty:sr-only">{feedback}</p>
 
-            <div className="p-gutter-md overflow-y-auto flex-1 flex flex-col gap-gutter-md">
-              <div className="bg-surface-variant/60 border border-accent/40 rounded-sm p-gutter-md flex flex-col sm:flex-row gap-gutter-sm items-stretch sm:items-center">
-                <input
-                  type="text"
-                  value={guestName}
-                  onChange={(e) => setGuestName(e.target.value)}
-                  placeholder="Your name (optional)"
-                  aria-label="Your name for photo credit"
-                  className="sm:w-44 bg-surface text-on-surface border border-outline/40 rounded-sm px-gutter-sm py-gutter-xs font-label text-body-md focus:border-primary focus:outline-none"
-                />
-                <label className="inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary rounded-sm px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-primary-container transition-colors cursor-pointer">
-                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                    upload
-                  </span>
-                  <span>Choose Photos from Device</span>
-                  <input type="file" accept="image/*" multiple onChange={handleFileChange} className="hidden" />
-                </label>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm">
-                {guestPhotos.map((photo) => (
-                  <figure
-                    key={photo.id}
-                    className="bg-surface border border-accent/50 rounded-sm p-gutter-xs shadow-sm flex flex-col gap-gutter-xs"
-                  >
-                    <div className="aspect-[4/3] overflow-hidden rounded-sm">
-                      <PortraitImage src={photo.src} alt={photo.caption} className="w-full h-full object-cover" />
-                    </div>
-                    <figcaption className="text-left">
-                      <p className="font-body text-body-md italic text-primary truncate">{photo.caption}</p>
-                      <p className="font-label text-label-sm text-on-surface-variant truncate">by {photo.author}</p>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm">
+              {guestPhotos.map((photo) => (
+                <figure
+                  key={photo.id}
+                  className="bg-surface border border-accent/50 rounded-sm p-gutter-xs shadow-sm flex flex-col gap-gutter-xs"
+                >
+                  <div className="aspect-[4/3] overflow-hidden rounded-sm">
+                    <PortraitImage src={photo.src} alt={photo.caption} className="w-full h-full object-cover" />
+                  </div>
+                  <figcaption className="text-left">
+                    <p className="font-body text-body-md italic text-primary truncate">{photo.caption}</p>
+                    <p className="font-label text-label-sm text-on-surface-variant truncate">by {photo.author}</p>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </div>
-      )}
+      </dialog>
     </>
   );
 }

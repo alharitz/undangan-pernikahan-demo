@@ -1,13 +1,49 @@
-export const WEDDING_IMAGES = {
-  portraitClosing:
-    'https://lh3.googleusercontent.com/aida/ALJJyrD6fHcj4U1aH9WP_2gwI3nOM12Pgq39bYRPMbxrPPCbIdJ2nyB5_1rw5O0en0OiiaVqbBFgA93jLjzxvueBzoTgv4EMEKqLNd58fkGafNM1bDtd9zYoHPIUZllF_ThwSTkljaysJB9lRB9PFOy0xBgJhsrhhcOJ-bmDHZ-Opk7KK-hagyeTy3erlboz9mVUv-YgNa-fb-pMr-huwLvGgy0VOBJ6mXTnUc2UXJrdAO5LptINgRFRCMbE4Q',
-  portraitJavanese1:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCV27GEPsFiCxzTnbo9DfZrJVsGz3lpVlzQFiaYlwGabmhfY_H9ZzVny3i3aBCWGqFG59iqC5Th9cjcD2yA62OOmqS5LgO66tjNP1XI2Pf75xhdtYawADK7_6r3FzXSV0oiD9Qwb3X1KYSJ8SF1b9NIhF4r411-rJ5KqSZX-2cmRbgG123aTLeAHdTydL-CfnRiLpcoxZdg-0igynOp9TnTcINDtNosl6C-r2xIyqsYkCRrw_Q4sTkEdAVSUd0',
-  portraitJavanese2:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDzljxIZy10mgDrmlBs7rAe4wbJHJ-HBzdOxozacrAXSQiqsjDYBcjPmNISNaLSQaszU4942bltVHDMjnoObCPEpkOLUEaJSmDhvhTU8MNnr9zrgNO0r81sEpET-okskuQUcKNlcv4V9XjIFLQBIAL5Gt2tSTAP24N-gEMPNeyDAZ_eCIlN-CaTjcpYJgzIC_JKWrBITTN_npq6FddU8j69-g2O5K4o-eE-856Mr9pzIaHN-9bsYeGwBMmsIw',
-  portraitMaroon1:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAw_C3jw8cncNN93vZRR-7Pj2idFNa1GHhnOKj0oPw5CpuRW1Pc2BHWwtWMnnb4Eos2SGNnk3a1ew8r99Q7mYSFufxJZD_gHPBjIRRpo-CrokRtVCljCbjxGYMk_c3Xuc_C1rXpwcW_5NA9RpUmbxxaRrfuoZ6sAUwONb1R0To3kmJkTFtsVdNAdI-qq8IMOh0HWNRyX0ToPtxY8QkgY-5b_wXT6i-Hc4kgOKbcA-8sxlyBjdQ7FgjRxuWC',
+import weddingCouple from '../media/wedding-couple.webp';
+import javaneseProcession from '../media/javanese-procession.webp';
+import kebayaProcession from '../media/kebaya-procession.webp';
+import weddingStage from '../media/wedding-stage.webp';
+
+export const WEDDING = {
+  couple: 'Putri & Teddy',
+  initials: 'PT',
+  date: 'December 12, 2026',
+  day: 'Saturday',
+  city: 'Jakarta Selatan',
+  venue: 'Aldevco Octagon Building',
+  address: 'Jl. Wr. Jati Barat Raya No.75, RT.12/RW.5, Kalibata, Kec. Pancoran, Kota Jakarta Selatan, DKI Jakarta 12740',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Aldevco+Octagon+Building+Jakarta',
+  akad: '08.00 WIB – 09.30 WIB',
+  reception: '11.00 WIB – 13.00 WIB',
+  rsvpDeadline: 'December 10, 2026',
+  gift: {
+    bank: 'Bank BCA',
+    account: '5240889102',
+    displayNumber: '5240 8891 02',
+    recipient: 'Putri Maharani',
+  },
 } as const;
+
+export const WEDDING_IMAGES = {
+  couple: weddingCouple,
+  procession: javaneseProcession,
+  kebaya: kebayaProcession,
+  stage: weddingStage,
+} as const;
+
+export const PHOTO_CREDIT = {
+  author: 'Bennylin',
+  license: 'CC BY-SA 3.0',
+  licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  originals: [
+    ['Couple', '21'],
+    ['Procession', '04'],
+    ['Kebaya', '07'],
+    ['Wedding stage', '05'],
+  ].map(([label, number]) => ({
+    label,
+    url: `https://commons.wikimedia.org/wiki/File:Pernikahan_Jawa-Javanese_Wedding_2011_Bennylin_${number}.jpg`,
+  })),
+};
 
 export interface StoryMilestone {
   kicker: string;
@@ -46,27 +82,27 @@ export interface PortraitCardItem {
 export const PORTRAIT_CARDS: PortraitCardItem[] = [
   {
     id: 0,
-    src: WEDDING_IMAGES.portraitJavanese1,
-    alt: 'Putri and Teddy in black Javanese beskap and kebaya',
-    caption: 'Javanese Heritage',
+    src: WEDDING_IMAGES.couple,
+    alt: 'Bride and groom in blue and gold during a Javanese wedding ceremony',
+    caption: 'The Wedding Couple',
   },
   {
     id: 1,
-    src: WEDDING_IMAGES.portraitJavanese2,
-    alt: 'Putri and Teddy seated together in Javanese attire',
-    caption: 'Timeless Serenade',
+    src: WEDDING_IMAGES.procession,
+    alt: 'Wedding procession with guests in black Javanese beskap',
+    caption: 'Javanese Procession',
   },
   {
     id: 2,
-    src: WEDDING_IMAGES.portraitMaroon1,
-    alt: 'Putri and Teddy in maroon and gold songket wedding attire',
-    caption: 'Royal Songket',
+    src: WEDDING_IMAGES.kebaya,
+    alt: 'Guests in blue and gold kebaya during a wedding procession',
+    caption: 'Traditional Kebaya',
   },
   {
     id: 3,
-    src: WEDDING_IMAGES.portraitClosing,
-    alt: 'Putri and Teddy smiling warmly at each other',
-    caption: 'With Love, Forever',
+    src: WEDDING_IMAGES.stage,
+    alt: 'A traditional wedding stage with a gold backdrop and floral decorations',
+    caption: 'The Wedding Stage',
   },
 ];
 
@@ -96,7 +132,7 @@ export const INITIAL_WISHES: WishMessage[] = [
   },
   {
     id: 'w-3',
-    sender: 'Putri & Teddy',
+    sender: WEDDING.couple,
     time: '13:45',
     message: 'Terima kasih banyak doa baiknya teman-teman, ditunggu kehadirannya!',
     isCouple: true,

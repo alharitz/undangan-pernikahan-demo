@@ -1,11 +1,7 @@
-import { WEDDING_IMAGES } from '../data/weddingData';
+import { WEDDING, WEDDING_IMAGES } from '../data/weddingData';
 import { PortraitImage } from './PortraitImage';
 
-interface VenueSectionProps {
-  scrollDeg: number;
-}
-
-export function VenueSection({ scrollDeg }: VenueSectionProps) {
+export function VenueSection() {
   return (
     <>
       <section
@@ -14,7 +10,7 @@ export function VenueSection({ scrollDeg }: VenueSectionProps) {
       >
         {/* Layered Pre-Wedding Photo Background with Burgundy Scrim */}
         <PortraitImage
-          src={WEDDING_IMAGES.portraitJavanese1}
+          src={WEDDING_IMAGES.stage}
           alt=""
           ariaHidden
           className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20"
@@ -54,7 +50,7 @@ export function VenueSection({ scrollDeg }: VenueSectionProps) {
         {/* Swaying Corner SVG Botanical Orchids (Top-Left & Bottom-Right) */}
         <svg
           viewBox="0 0 120 140"
-          style={{ transform: `rotate(${scrollDeg}deg)` }}
+          style={{ rotate: 'var(--ornament-turn, 0deg)' }}
           className="pointer-events-none absolute -top-2 -left-2 w-24 md:w-32 text-accent/40 animate-sway"
           aria-hidden="true"
         >
@@ -74,7 +70,7 @@ export function VenueSection({ scrollDeg }: VenueSectionProps) {
 
         <svg
           viewBox="0 0 120 140"
-          style={{ transform: `rotate(${-scrollDeg}deg)` }}
+          style={{ rotate: 'calc(var(--ornament-turn, 0deg) * -1)' }}
           className="pointer-events-none absolute -bottom-2 -right-2 w-24 md:w-32 animate-sway-delayed"
           aria-hidden="true"
         >
@@ -128,7 +124,7 @@ export function VenueSection({ scrollDeg }: VenueSectionProps) {
               <rect x="20" y="20" width="100" height="100" fill="#4A0407" />
               <rect x="26" y="26" width="88" height="88" fill="#F9F7F1" stroke="#4A0407" strokeWidth="1.5" strokeDasharray="3 3" />
             </svg>
-            <span className="absolute font-display text-headline-lg-mobile text-primary select-none">PT</span>
+            <span className="absolute font-display text-headline-lg-mobile text-primary select-none" aria-hidden="true">{WEDDING.initials}</span>
           </div>
 
           <svg viewBox="0 0 260 44" className="w-56 h-10 text-accent/90 -mb-gutter-sm" aria-hidden="true">
@@ -144,24 +140,24 @@ export function VenueSection({ scrollDeg }: VenueSectionProps) {
           </svg>
 
           <p className="font-label text-label-lg uppercase tracking-widest text-on-primary tabular-nums">
-            SATURDAY, DECEMBER 12, 2026
+            {WEDDING.day}, {WEDDING.date}
           </p>
 
           <div className="flex flex-col gap-gutter-xs">
             <p className="font-body text-body-lg italic text-on-primary/90">Time :</p>
             <p className="font-body text-body-lg italic text-on-primary tabular-nums">
-              Akad : 08.00 WIB - 09.30 WIB
+              Akad · {WEDDING.akad}
             </p>
             <p className="font-body text-body-lg italic text-on-primary tabular-nums">
-              Reception : 11.00 WIB - 13.00 WIB
+              Reception · {WEDDING.reception}
             </p>
           </div>
 
           <div className="flex flex-col gap-gutter-xs max-w-md">
             <p className="font-body text-body-lg italic text-on-primary/90">Location :</p>
-            <p className="font-body text-body-lg italic text-on-primary">Aldevco Octagon Building</p>
+            <p className="font-body text-body-lg italic text-on-primary">{WEDDING.venue}</p>
             <p className="font-body text-body-lg italic text-on-primary/90 text-pretty">
-              Jl. Wr. Jati Barat Raya No.75, RT.12/RW.5, Kalibata, Kec. Pancoran, Kota Jakarta Selatan, DKI Jakarta 12740
+              {WEDDING.address}
             </p>
           </div>
 
@@ -173,7 +169,7 @@ export function VenueSection({ scrollDeg }: VenueSectionProps) {
                 className="w-full h-48 md:h-60 block"
                 preserveAspectRatio="xMidYMid slice"
                 role="img"
-                aria-label="Map to Aldevco Octagon Building, Jakarta Selatan"
+                aria-label={`Illustrated map for ${WEDDING.venue}, ${WEDDING.city}`}
               >
                 <rect width="360" height="175" fill="#EDEBE4" />
                 <polygon points="0,0 110,0 90,70 0,60" fill="#DDE5D5" />
@@ -203,7 +199,7 @@ export function VenueSection({ scrollDeg }: VenueSectionProps) {
                 </g>
               </svg>
               <a
-                href="https://maps.google.com/?q=Aldevco+Octagon+Building+Jakarta"
+                href={WEDDING.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="absolute bottom-gutter-sm right-gutter-sm inline-flex items-center gap-gutter-xs bg-primary text-on-primary border border-accent/60 rounded-sm px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change shadow-md"

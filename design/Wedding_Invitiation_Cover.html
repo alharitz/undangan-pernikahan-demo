@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Putri &amp; Teddy — Wedding Invitation Cover</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4A0407',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#6B1D16',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#33372C',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#5F5F54',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#D7D7D2',
+        'on-tertiary-container': '#1C1C13',
+        'surface': '#F9F7F1',
+        'on-surface': '#1B1C19',
+        'surface-variant': '#E4E2DD',
+        'on-surface-variant': '#474743',
+        'outline': '#777772',
+        'accent': '#D4AF37',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Great Vibes"', 'sans-serif'],
+        'headline': ['"Great Vibes"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Cormorant Garamond"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.75px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '350ms',
+        'ambient-sway': '6000ms',
+        'deck-shuffle': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'ambient-sway': '0ms',
+        'deck-shuffle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'ambient-sway': 'ease-in-out',
+        'deck-shuffle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&amp;family=Great+Vibes&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    /* Velvet curtain folds using pure CSS gradients */
+    .velvet-curtain {
+      background-color: #4A0407;
+      background-image:
+        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(120, 18, 24, 0.72) 0%, transparent 70%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(25, 2, 4, 0.55) 0px,
+          rgba(95, 14, 20, 0.35) 18px,
+          rgba(35, 3, 6, 0.65) 36px,
+          rgba(110, 20, 26, 0.25) 54px,
+          rgba(25, 2, 4, 0.55) 72px
+        );
+    }
+    .curtain-drape-top {
+      background:
+        radial-gradient(ellipse 65% 100% at 22% 0%, rgba(125, 22, 28, 0.85) 0%, rgba(55, 4, 8, 0.92) 65%, transparent 72%),
+        radial-gradient(ellipse 70% 100% at 78% 0%, rgba(115, 18, 24, 0.85) 0%, rgba(50, 4, 8, 0.92) 68%, transparent 75%);
+    }
+  </style>
+</head>
+<body class="bg-primary text-on-primary antialiased">
+  <main class="velvet-curtain relative min-h-[1024px] w-full mx-auto flex flex-col items-center justify-between overflow-hidden px-page-margin py-section" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Draped Velvet Curtain SVG Overlay -->
+    <div class="curtain-drape-top pointer-events-none absolute inset-x-0 top-0 h-56 md:h-72 opacity-90" aria-hidden="true">
+      <svg viewBox="0 0 430 220" class="w-full h-full" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="drapeShadow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#220204" stop-opacity="0.85"></stop>
+            <stop offset="60%" stop-color="#4A0407" stop-opacity="0.35"></stop>
+            <stop offset="100%" stop-color="#4A0407" stop-opacity="0"></stop>
+          </linearGradient>
+        </defs>
+        <path d="M0,0 L430,0 L430,150 Q310,210 215,120 Q115,210 0,145 Z" fill="url(#drapeShadow)"></path>
+        <path d="M0,22 Q105,135 225,58" fill="none" stroke="#8E242B" stroke-opacity="0.35" stroke-width="2"></path>
+        <path d="M0,55 Q115,175 245,82" fill="none" stroke="#220204" stroke-opacity="0.55" stroke-width="3"></path>
+        <path d="M430,28 Q315,140 190,62" fill="none" stroke="#8E242B" stroke-opacity="0.32" stroke-width="2"></path>
+        <path d="M430,65 Q305,180 175,90" fill="none" stroke="#220204" stroke-opacity="0.5" stroke-width="3"></path>
+      </svg>
+    </div>
+
+    <!-- Top spacer -->
+    <div class="h-gutter-lg" aria-hidden="true"></div>
+
+    <!-- Centerpiece: Lace Doily Card + Sealed Envelope + SVG Orchids -->
+    <section class="relative z-10 w-full flex flex-col items-center justify-center my-auto py-gutter-lg md:py-section" aria-label="Wedding Invitation Envelope">
+      <div class="relative w-[310px] h-[310px] md:scale-110 lg:scale-125 flex items-center justify-center">
+
+        <!-- Scalloped Lace Doily & Ivory Insert (SVG) -->
+        <svg viewBox="0 0 300 280" class="absolute -top-6 w-[250px] h-[230px] drop-shadow-md" aria-hidden="true">
+          <defs>
+            <g id="scallop-unit">
+              <circle cx="0" cy="-102" r="14" fill="#F9F7F1"></circle>
+              <circle cx="0" cy="-102" r="6" fill="#4A0407" fill-opacity="0.78"></circle>
+            </g>
+          </defs>
+          <!-- Outer Lace Scallops -->
+          <g transform="translate(150, 128)">
+            <use href="#scallop-unit" transform="rotate(0)"></use>
+            <use href="#scallop-unit" transform="rotate(18)"></use>
+            <use href="#scallop-unit" transform="rotate(36)"></use>
+            <use href="#scallop-unit" transform="rotate(54)"></use>
+            <use href="#scallop-unit" transform="rotate(72)"></use>
+            <use href="#scallop-unit" transform="rotate(90)"></use>
+            <use href="#scallop-unit" transform="rotate(108)"></use>
+            <use href="#scallop-unit" transform="rotate(126)"></use>
+            <use href="#scallop-unit" transform="rotate(144)"></use>
+            <use href="#scallop-unit" transform="rotate(162)"></use>
+            <use href="#scallop-unit" transform="rotate(180)"></use>
+            <use href="#scallop-unit" transform="rotate(198)"></use>
+            <use href="#scallop-unit" transform="rotate(216)"></use>
+            <use href="#scallop-unit" transform="rotate(234)"></use>
+            <use href="#scallop-unit" transform="rotate(252)"></use>
+            <use href="#scallop-unit" transform="rotate(270)"></use>
+            <use href="#scallop-unit" transform="rotate(288)"></use>
+            <use href="#scallop-unit" transform="rotate(306)"></use>
+            <use href="#scallop-unit" transform="rotate(324)"></use>
+            <use href="#scallop-unit" transform="rotate(342)"></use>
+            <circle cx="0" cy="0" r="95" fill="#F9F7F1"></circle>
+            <circle cx="0" cy="0" r="87" fill="none" stroke="#E4E2DD" stroke-width="1.5" stroke-dasharray="3 3"></circle>
+          </g>
+        </svg>
+
+        <!-- Monogram & Date on the Ivory Lace Card -->
+        <div class="relative z-20 -mt-24 flex flex-col items-center text-center px-gutter-md">
+          <h1 class="font-display text-display-lg text-on-surface leading-none" data-design-text-token="display-lg">
+            P &amp; T
+          </h1>
+          <p class="font-label text-label-sm uppercase tracking-widest text-on-surface bg-surface/95 px-gutter-xs rounded-sm mt-gutter-xs" data-design-text-token="label-sm">
+            DECEMBER 12, 2026
+          </p>
+        </div>
+
+        <!-- Sealed Terracotta-Burgundy Envelope (SVG) -->
+        <svg viewBox="0 0 260 175" class="absolute bottom-2 z-10 w-[252px] h-[168px] drop-shadow-xl" aria-hidden="true">
+          <!-- Back inner flap -->
+          <path d="M12,48 L130,0 L248,48 L248,165 L12,165 Z" fill="#541410"></path>
+          <!-- Left & Right side flaps -->
+          <polygon points="12,48 130,115 12,165" fill="#6B1D16"></polygon>
+          <polygon points="248,48 130,115 248,165" fill="#641A14"></polygon>
+          <!-- Bottom envelope flap -->
+          <polygon points="12,165 130,96 248,165" fill="#74211A"></polygon>
+          <polyline points="12,165 130,96 248,165" fill="none" stroke="#4A0407" stroke-opacity="0.35" stroke-width="1.5"></polyline>
+        </svg>
+
+        <!-- Left Botanical Maroon Orchids & Trailing Eucalyptus (SVG) -->
+        <svg viewBox="0 0 110 220" class="absolute -left-3 top-16 z-30 w-[96px] h-[196px] pointer-events-none" aria-hidden="true">
+          <!-- Trailing Eucalyptus Stems -->
+          <path d="M44,80 Q32,140 28,205" fill="none" stroke="#5C6B4D" stroke-width="2"></path>
+          <path d="M56,88 Q50,145 48,198" fill="none" stroke="#6E7D5E" stroke-width="1.8"></path>
+          <g fill="#738462">
+            <ellipse cx="34" cy="108" rx="6" ry="3.5" transform="rotate(-25 34 108)"></ellipse>
+            <ellipse cx="42" cy="122" rx="6" ry="3.5" transform="rotate(20 42 122)"></ellipse>
+            <ellipse cx="31" cy="138" rx="6" ry="3.5" transform="rotate(-20 31 138)"></ellipse>
+            <ellipse cx="38" cy="154" rx="5.5" ry="3" transform="rotate(25 38 154)"></ellipse>
+            <ellipse cx="29" cy="170" rx="5.5" ry="3" transform="rotate(-18 29 170)"></ellipse>
+            <ellipse cx="33" cy="186" rx="5" ry="3" transform="rotate(15 33 186)"></ellipse>
+            <ellipse cx="52" cy="116" rx="5.5" ry="3" transform="rotate(25 52 116)"></ellipse>
+            <ellipse cx="47" cy="134" rx="5.5" ry="3" transform="rotate(-22 47 134)"></ellipse>
+            <ellipse cx="53" cy="152" rx="5" ry="3" transform="rotate(18 53 152)"></ellipse>
+            <ellipse cx="46" cy="170" rx="5" ry="2.8" transform="rotate(-15 46 170)"></ellipse>
+          </g>
+          <!-- Upper Sage Leaves -->
+          <g fill="#4F6344">
+            <ellipse cx="42" cy="42" rx="16" ry="5" transform="rotate(-48 42 42)"></ellipse>
+            <ellipse cx="25" cy="56" rx="15" ry="4.5" transform="rotate(-15 25 56)"></ellipse>
+            <ellipse cx="62" cy="46" rx="14" ry="4.5" transform="rotate(35 62 46)"></ellipse>
+          </g>
+          <!-- Maroon Orchid Blooms -->
+          <g transform="translate(46, 68)">
+            <circle cx="0" cy="-12" r="9" fill="#6B1D16"></circle>
+            <circle cx="-11" cy="-2" r="8" fill="#7D2B28"></circle>
+            <circle cx="11" cy="-2" r="8" fill="#7D2B28"></circle>
+            <circle cx="-6" cy="10" r="8" fill="#5F1414"></circle>
+            <circle cx="6" cy="10" r="8" fill="#5F1414"></circle>
+            <circle cx="0" cy="0" r="4.5" fill="#D4AF37" fill-opacity="0.85"></circle>
+          </g>
+          <g transform="translate(64, 90) scale(0.82)">
+            <circle cx="0" cy="-12" r="9" fill="#5F1414"></circle>
+            <circle cx="-11" cy="-2" r="8" fill="#6B1D16"></circle>
+            <circle cx="11" cy="-2" r="8" fill="#6B1D16"></circle>
+            <circle cx="-6" cy="10" r="8" fill="#4A0407"></circle>
+            <circle cx="6" cy="10" r="8" fill="#4A0407"></circle>
+            <circle cx="0" cy="0" r="4" fill="#F9F7F1" fill-opacity="0.8"></circle>
+          </g>
+        </svg>
+
+        <!-- Right Botanical Maroon Orchids & Trailing Eucalyptus (SVG) -->
+        <svg viewBox="0 0 110 210" class="absolute -right-3 top-20 z-30 w-[92px] h-[184px] pointer-events-none" aria-hidden="true">
+          <path d="M56,74 Q68,128 72,188" fill="none" stroke="#5C6B4D" stroke-width="2"></path>
+          <g fill="#738462">
+            <ellipse cx="64" cy="100" rx="6" ry="3.5" transform="rotate(22 64 100)"></ellipse>
+            <ellipse cx="58" cy="116" rx="5.5" ry="3" transform="rotate(-20 58 116)"></ellipse>
+            <ellipse cx="68" cy="134" rx="5.5" ry="3" transform="rotate(24 68 134)"></ellipse>
+            <ellipse cx="63" cy="150" rx="5" ry="3" transform="rotate(-18 63 150)"></ellipse>
+            <ellipse cx="71" cy="168" rx="5" ry="2.8" transform="rotate(15 71 168)"></ellipse>
+          </g>
+          <g fill="#4F6344">
+            <ellipse cx="44" cy="48" rx="14" ry="4.5" transform="rotate(-30 44 48)"></ellipse>
+            <ellipse cx="68" cy="44" rx="15" ry="4.5" transform="rotate(42 68 44)"></ellipse>
+          </g>
+          <g transform="translate(56, 62)">
+            <circle cx="0" cy="-12" r="9" fill="#6B1D16"></circle>
+            <circle cx="-11" cy="-2" r="8" fill="#7D2B28"></circle>
+            <circle cx="11" cy="-2" r="8" fill="#7D2B28"></circle>
+            <circle cx="-6" cy="10" r="8" fill="#5F1414"></circle>
+            <circle cx="6" cy="10" r="8" fill="#5F1414"></circle>
+            <circle cx="0" cy="0" r="4.5" fill="#D4AF37" fill-opacity="0.85"></circle>
+          </g>
+          <g transform="translate(76, 82) scale(0.75)">
+            <circle cx="0" cy="-12" r="9" fill="#5F1414"></circle>
+            <circle cx="-11" cy="-2" r="8" fill="#6B1D16"></circle>
+            <circle cx="11" cy="-2" r="8" fill="#6B1D16"></circle>
+            <circle cx="-6" cy="10" r="8" fill="#4A0407"></circle>
+            <circle cx="6" cy="10" r="8" fill="#4A0407"></circle>
+            <circle cx="0" cy="0" r="4" fill="#F9F7F1" fill-opacity="0.8"></circle>
+          </g>
+        </svg>
+
+      </div>
+    </section>
+
+    <!-- Bottom Guest Greeting & Open Invitation CTA -->
+    <section class="relative z-20 w-full flex flex-col items-center text-center gap-gutter-sm pb-gutter-lg" aria-label="Guest Greeting">
+      <p class="font-label text-body-md text-on-primary/90 tracking-wide" data-design-text-token="body-md">
+        Dear :
+      </p>
+      <p id="guest-name" class="font-label text-title-md text-on-primary tracking-wide mb-gutter-sm" data-design-text-token="title-md">
+        Rifdah Fajri Rosyadah
+      </p>
+
+      <!-- COMPONENT: button-primary -->
+      <a href="../wedding-invitation/WeddingInvitation.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary-container text-on-primary-container border border-on-primary/50 rounded-sm px-gutter-xl py-gutter-sm font-label text-label-lg uppercase tracking-widest hover:bg-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary">
+        <span data-design-text-token="label-lg">Open Invitation</span>
+      </a>
+    </section>
+
+  </main>
+
+  <script>
+    // Dynamically read ?dear= query parameter if present
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var dear = params.get('dear');
+        if (dear && dear.trim().length > 0) {
+          var el = document.getElementById('guest-name');
+          if (el) el.textContent = dear.trim();
+        }
+      } catch (e) {
+        // Fallback to default guest name
+      }
+    })();
+  </script>
+
+
+</body></html>

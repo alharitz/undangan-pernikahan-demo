@@ -1,8 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
 
 const NOTES = [261.63, 329.63, 392.0, 493.88, 587.33, 493.88, 392.0, 329.63];
 
-export function DynamicAudioIsland() {
+export interface AudioIslandHandle {
+  play: () => void;
+}
+
+export function DynamicAudioIsland({ ref }: { ref?: Ref<AudioIslandHandle> }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [busy, setBusy] = useState(false);
   const [audioError, setAudioError] = useState(false);
@@ -35,9 +39,12 @@ export function DynamicAudioIsland() {
   const startAmbientChimes = async () => {
     const AudioCtx = window.AudioContext;
     if (!AudioCtx) throw new Error('Web Audio unavailable');
-    const ctx = audioCtxRef.current ?? new AudioCtx();
+    const previous = audioCtxRef.current;
+    const ctx = previous && previous.state !== 'closed' ? previous : new AudioCtx();
     audioCtxRef.current = ctx;
     await ctx.resume();
+    if (audioCtxRef.current !== ctx) return;
+    if (ctx.state !== 'running') throw new Error('Web Audio did not resume');
 
     const tick = () => {
       if (ctx.state !== 'running') return;
@@ -51,29 +58,32 @@ export function DynamicAudioIsland() {
   useEffect(() => {
     return () => {
       stopAmbientChimes();
-      if (audioCtxRef.current) {
-        void audioCtxRef.current.close().catch(() => {});
-      }
+      const ctx = audioCtxRef.current;
+      audioCtxRef.current = null;
+      if (ctx) void ctx.close().catch(() => {});
     };
   }, []);
 
-  const handleToggle = async () => {
+  const setPlayback = async (shouldPlay: boolean) => {
+    if (busy || shouldPlay === isPlaying) return;
     setBusy(true);
     setAudioError(false);
     try {
-      if (isPlaying) {
+      if (shouldPlay) {
+        await startAmbientChimes();
+      } else {
         await audioCtxRef.current?.suspend();
         stopAmbientChimes();
-      } else {
-        await startAmbientChimes();
       }
-      setIsPlaying(!isPlaying);
+      setIsPlaying(shouldPlay);
     } catch {
       setAudioError(true);
     } finally {
       setBusy(false);
     }
   };
+
+  useImperativeHandle(ref, () => ({ play: () => void setPlayback(true) }));
 
   return (
     <aside
@@ -110,7 +120,7 @@ export function DynamicAudioIsland() {
 
         <button
           type="button"
-          onClick={() => void handleToggle()}
+          onClick={() => void setPlayback(!isPlaying)}
           disabled={busy}
           aria-label={isPlaying ? 'Pause wedding music' : 'Play wedding music'}
           className="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-colors duration-state-change shrink-0 cursor-pointer"

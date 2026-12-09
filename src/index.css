@@ -4,6 +4,108 @@ html {
   scroll-padding-top: 6.5rem;
 }
 
+body { margin: 0; }
+
+.invitation-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #f9f7f1;
+  background: transparent;
+  isolation: isolate;
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+  transition: opacity .45s ease 1.35s, visibility 0s linear 1.8s;
+}
+.invitation-cover--opening { opacity: 0; visibility: hidden; pointer-events: none; }
+.invitation-cover::before { position: absolute; inset: 0; z-index: -3; content: ''; background: #260205; }
+.invitation-cover--opening { animation: coverBackdropBlur 1.8s cubic-bezier(.2,.8,.2,1) forwards; }
+.invitation-cover--opening::before { animation: coverBackdropReveal 1.8s cubic-bezier(.2,.8,.2,1) forwards; }
+.invitation-cover__curtain { position: absolute; inset-block: 0; z-index: -2; width: 52%; background: linear-gradient(90deg, #240205, #350306 52%, #2b0204); box-shadow: inset -30px 0 50px rgb(0 0 0 / 28%); }
+.invitation-cover__curtain::after { position: absolute; inset: 0; content: ''; opacity: .14; background: repeating-linear-gradient(90deg, transparent 0 24px, rgb(212 175 55 / 10%) 25px 27px, transparent 28px 48px); }
+.invitation-cover__curtain--left { left: 0; transform-origin: left center; }
+.invitation-cover__curtain--right { right: 0; transform: scaleX(-1); transform-origin: right center; }
+.invitation-cover--opening .invitation-cover__curtain--left { animation: coverCurtainLeft 1.35s cubic-bezier(.2,.8,.2,1) forwards; }
+.invitation-cover--opening .invitation-cover__curtain--right { animation: coverCurtainRight 1.35s cubic-bezier(.2,.8,.2,1) forwards; }
+.invitation-cover__content { display: flex; width: min(100% - 32px, 520px); height: 100%; align-items: center; flex-direction: column; justify-content: center; text-align: center; }
+.invitation-cover__card { position: relative; display: flex; width: min(100%, 400px); min-height: min(76vh, 650px); box-sizing: border-box; align-items: center; flex-direction: column; justify-content: center; padding: 40px 28px; border: 1px solid rgb(212 175 55 / 72%); background: linear-gradient(155deg, rgb(249 247 241 / 98%), rgb(232 222 205 / 97%)); color: #4a0407; box-shadow: 0 24px 70px rgb(0 0 0 / 38%), 0 0 0 8px rgb(212 175 55 / 10%); }
+.invitation-cover--opening .invitation-cover__card { animation: coverCardOpen 1.8s cubic-bezier(.2,.8,.2,1) forwards; }
+.invitation-cover__flowers { position: absolute; width: 100px; height: 100px; opacity: .8; pointer-events: none; }
+.invitation-cover__flowers--top { top: -10px; left: -20px; transform: rotate(-25deg); }
+.invitation-cover__flowers--bottom { right: -20px; bottom: -10px; transform: rotate(155deg); }
+.invitation-cover__eyebrow, .invitation-cover__guest-label { margin: 0; font-family: 'PT Sans', sans-serif; font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; }
+.invitation-cover__eyebrow { color: #777772; }
+.invitation-cover h1 { margin: 10px 0 8px; font-family: 'Great Vibes', cursive; font-size: clamp(3rem, 13vw, 4.6rem); font-weight: 400; line-height: 1; }
+.invitation-cover__envelope { position: relative; width: 160px; height: 96px; margin: 28px 0 18px; border: 1px solid rgb(74 4 7 / 40%); background: #f7eee0; box-shadow: 0 8px 16px rgb(74 4 7 / 10%); perspective: 500px; }
+.invitation-cover__envelope::before, .invitation-cover__envelope::after { position: absolute; bottom: 0; width: 1px; height: 100px; content: ''; background: rgb(74 4 7 / 28%); }
+.invitation-cover__envelope::before { left: 50%; transform: rotate(58deg); transform-origin: bottom; }
+.invitation-cover__envelope::after { right: 50%; transform: rotate(-58deg); transform-origin: bottom; }
+.invitation-cover__envelope-letter { position: absolute; z-index: 1; top: 20px; left: 18px; display: grid; width: 122px; height: 70px; place-items: center; border: 1px solid rgb(212 175 55 / 45%); background: #fffaf0; color: #6b1d16; font-size: 1.1rem; opacity: .35; transform: translateY(12px); transition: opacity .45s ease, transform .55s cubic-bezier(.2,.8,.2,1); }
+.invitation-cover__envelope-flap { position: absolute; z-index: 3; inset: 0 0 auto; height: 70px; border-bottom: 1px solid rgb(74 4 7 / 40%); background: #f3e5d0; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transition: transform .58s cubic-bezier(.2,.8,.2,1); }
+.invitation-cover__envelope-seal { position: absolute; z-index: 4; top: 37px; left: calc(50% - 15px); display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: #4a0407; color: #d4af37; font-family: 'Great Vibes', cursive; font-size: 1.1rem; transition: opacity .25s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+.invitation-cover--opening .invitation-cover__envelope-flap { animation: envelopeFlapOpen .75s .08s cubic-bezier(.2,.8,.2,1) forwards; }
+.invitation-cover--opening .invitation-cover__envelope-letter { animation: envelopeLetterRise .9s .35s cubic-bezier(.2,.8,.2,1) forwards; }
+.invitation-cover--opening .invitation-cover__envelope-seal { animation: envelopeSealOpen .4s .1s ease forwards; }
+.invitation-cover__guest-label { color: #777772; letter-spacing: .18em; }
+.invitation-cover__guest { margin: 3px 0 22px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; font-style: italic; }
+.invitation-cover__button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 18px; padding: 0 24px; border: 1px solid #d4af37; border-radius: 999px; background: #4a0407; color: #f9f7f1; cursor: pointer; font-family: 'PT Sans', sans-serif; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; transition: background 150ms ease, transform 150ms ease; }
+.invitation-cover__button:hover { background: #6b1d16; transform: translateY(-2px); }
+.invitation-cover__button:active { transform: translateY(0); }
+
+@keyframes envelopeFlapOpen {
+  0% { transform: rotateX(0); }
+  45% { transform: rotateX(-175deg); }
+  100% { transform: rotateX(-155deg); }
+}
+
+@keyframes envelopeLetterRise {
+  0% { opacity: .35; transform: translateY(12px); }
+  55% { opacity: 1; transform: translateY(-38px); }
+  100% { opacity: 1; transform: translateY(-25px); }
+}
+
+@keyframes envelopeSealOpen {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: translateY(-8px) scale(.55); }
+}
+
+@keyframes coverCurtainLeft {
+  0% { opacity: 1; transform: translateX(0); }
+  18% { opacity: .12; transform: translateX(-3%); }
+  100% { opacity: 0; transform: translateX(-100%); }
+}
+
+@keyframes coverCurtainRight {
+  0% { opacity: 1; transform: scaleX(-1) translateX(0); }
+  18% { opacity: .12; transform: scaleX(-1) translateX(-3%); }
+  100% { opacity: 0; transform: scaleX(-1) translateX(-100%); }
+}
+
+@keyframes coverBackdropReveal {
+  0%, 42% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes coverBackdropBlur {
+  0%, 42% { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  100% { backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); }
+}
+
+@keyframes coverCardOpen {
+  0% { transform: translateY(0) rotateX(0) scale(1); }
+  42% { transform: translateY(-2%) rotateX(0) scale(1.01); }
+  100% { transform: translateY(105%) rotateX(12deg) rotateZ(-2deg) scale(.94); box-shadow: 0 10px 24px rgb(0 0 0 / 18%), 0 0 0 8px rgb(212 175 55 / 5%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invitation-cover, .invitation-cover::before, .invitation-cover__card, .invitation-cover__curtain, .invitation-cover__envelope-flap, .invitation-cover__envelope-letter, .invitation-cover__envelope-seal { transition: none; animation: none !important; }
+}
+
+@media (max-height: 700px) { .invitation-cover__card { min-height: 0; padding-block: 26px; } .invitation-cover__envelope { margin-block: 14px; } .invitation-cover__guest { margin-bottom: 12px; } }
+
 :is(a, button, input, select, textarea):focus-visible {
   outline: 2px solid #4A0407;
   outline-offset: 2px;
@@ -289,6 +391,8 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .invitation-cover { transition: none; }
+
   html {
     scroll-behavior: auto !important;
   }

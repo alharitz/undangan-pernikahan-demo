@@ -15,20 +15,20 @@ const RSVP_STORAGE_KEY = 'pt_wedding_rsvp_v1';
 const RSVP_DRAFT_KEY = 'pt_wedding_rsvp_draft_v1';
 
 export function RsvpSection() {
+  const guestName = new URLSearchParams(window.location.search).get('dear')?.trim() || 'Tamu Undangan';
   const [submitted, setSubmitted] = useState(() => readStored<SavedRsvp | null>(RSVP_STORAGE_KEY, null));
   const [draft, setDraft] = useLocalDraft(RSVP_DRAFT_KEY, {
-    name: submitted?.name ?? '',
     guests: String(submitted?.guests || 1),
     attendance: submitted?.attendance ?? 'yes',
   });
-  const { name, guests, attendance } = draft;
+  const { guests, attendance } = draft;
   const [feedback, setFeedback] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (isSubmitting) return;
-    const parsed = readRsvpInput(name, guests, attendance);
+    const parsed = readRsvpInput(guestName, guests, attendance);
     if ('error' in parsed) {
       setFeedback(parsed.error ?? 'Enter valid RSVP details.');
       return;
@@ -127,20 +127,6 @@ export function RsvpSection() {
           className="w-full bg-tertiary text-on-tertiary p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md shadow-lg border-2 border-accent/40 [&_input:not([type=radio])]:min-h-11 [&_button]:min-h-11"
         >
           <label className="flex flex-col gap-gutter-xs">
-            <span className="font-title text-title-md text-on-tertiary">Name</span>
-            <input
-              type="text"
-              name="name"
-              required
-              maxLength={120}
-              value={name}
-              onChange={(e) => setDraft({ ...draft, name: e.target.value })}
-              placeholder="Your full name"
-              className="w-full bg-surface text-on-surface border border-outline/40 rounded-none px-gutter-sm py-gutter-sm font-label text-body-md placeholder:text-outline focus:border-primary focus:outline-none"
-            />
-          </label>
-
-          <label className="flex flex-col gap-gutter-xs">
             <span className="font-title text-title-md text-on-tertiary">Number of Guests</span>
             <input
               type="number"
@@ -194,7 +180,7 @@ export function RsvpSection() {
           <div className="font-label text-label-sm text-on-tertiary text-center empty:sr-only" role="status">
             {submitted && (
               <p>
-                Thank you, {submitted.name}!{' '}
+                Thank you, {guestName}!{' '}
                 {submitted.attendance === 'yes'
                   ? `RSVP confirmed for ${submitted.guests} guest${submitted.guests === 1 ? '' : 's'}.`
                   : 'We will miss you!'}

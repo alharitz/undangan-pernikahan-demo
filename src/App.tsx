@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { AdminPage } from './components/AdminPage';
 import { ClosingBanner } from './components/ClosingBanner';
 import { DynamicAudioIsland, type AudioIslandHandle } from './components/DynamicAudioIsland';
 import { InvitationCover } from './components/InvitationCover';
@@ -32,6 +33,13 @@ function mergeUniqueWishes(incoming: WishMessage[], existing: WishMessage[]) {
 }
 
 export default function App() {
+  if (window.location.pathname.replace(/\/$/, '') === '/admin') {
+    return <AdminPage />;
+  }
+  return <InvitationApp />;
+}
+
+function InvitationApp() {
   const pageRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLElement>(null);
   const audioRef = useRef<AudioIslandHandle>(null);

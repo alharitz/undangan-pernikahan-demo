@@ -5,11 +5,16 @@ import { WEDDING, type WishMessage } from '../data/weddingData';
 interface WishesChatSectionProps {
   wishes: WishMessage[];
   onAddWish: (name: string, message: string) => boolean | Promise<boolean>;
-  syncStatus: 'loading' | 'connected' | 'fallback';
-  syncMessage: string;
+  syncStatus?: 'loading' | 'connected' | 'fallback';
+  syncMessage?: string;
 }
 
-export function WishesChatSection({ wishes, onAddWish, syncStatus, syncMessage }: WishesChatSectionProps) {
+export function WishesChatSection({
+  wishes,
+  onAddWish,
+  syncStatus = 'connected',
+  syncMessage = '',
+}: WishesChatSectionProps) {
   const [draft, setDraft] = useLocalDraft('pt_wedding_wish_draft_v1', { name: '', message: '' });
   const { name, message } = draft;
   const [feedback, setFeedback] = useState('');
@@ -99,7 +104,7 @@ export function WishesChatSection({ wishes, onAddWish, syncStatus, syncMessage }
 
           {syncStatus !== 'connected' && (
             <p role="status" className="bg-surface px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface-variant">
-              {syncStatus === 'loading' ? 'Loading wishes…' : syncMessage}
+              {syncStatus === 'loading' ? 'Loading wishes...' : syncMessage}
             </p>
           )}
 
@@ -172,7 +177,7 @@ export function WishesChatSection({ wishes, onAddWish, syncStatus, syncMessage }
               disabled={isSubmitting}
               className="bg-primary text-on-primary rounded-full px-gutter-lg py-gutter-xs font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change shrink-0 cursor-pointer"
             >
-              <span>{isSubmitting ? 'Sending…' : 'Send'}</span>
+              <span>{isSubmitting ? 'Sending...' : 'Send'}</span>
             </button>
           </form>
           <p role="status" className="bg-surface px-gutter-md pb-gutter-sm font-label text-label-sm empty:sr-only">

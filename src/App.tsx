@@ -15,9 +15,21 @@ import { VenueSection } from './components/VenueSection';
 import { WishesChatSection } from './components/WishesChatSection';
 import { WishToast } from './components/WishToast';
 import { readStored, storeLocal } from './data/localStorage';
+import { supabase, toWishMessage, type SupabaseWishRow } from './data/supabase';
 import { INITIAL_TOAST_MESSAGES, INITIAL_WISHES, type WishMessage } from './data/weddingData';
 
 const WISHES_STORAGE_KEY = 'pt_wedding_wishes_v1';
+
+type WishSyncStatus = 'loading' | 'connected' | 'fallback';
+
+function mergeUniqueWishes(incoming: WishMessage[], existing: WishMessage[]) {
+  const seen = new Set<string>();
+  return [...incoming, ...existing].filter((wish) => {
+    if (seen.has(wish.id)) return false;
+    seen.add(wish.id);
+    return true;
+  });
+}
 
 export default function App() {
   const pageRef = useRef<HTMLDivElement>(null);
@@ -29,6 +41,8 @@ export default function App() {
     const saved = readStored<WishMessage[]>(WISHES_STORAGE_KEY, []);
     return Array.isArray(saved) ? saved : [];
   });
+  const [wishSyncStatus, setWishSyncStatus] = useState<WishSyncStatus>('loading');
+  const [wishSyncMessage, setWishSyncMessage] = useState('');
 
   const wishes = [...customWishes, ...INITIAL_WISHES];
   const toastMessages = [
@@ -43,18 +57,108 @@ export default function App() {
     setStage(reducedMotion ? 'invitation' : 'opening');
   };
 
-  const handleAddWish = (sender: string, message: string) => {
-    const newWish: WishMessage = {
-      id: `custom-${Date.now()}-${customWishes.length}`,
+  const appendWish = (wish: WishMessage) => {
+    setCustomWishes((current) => {
+      const updated = mergeUniqueWishes([wish], current);
+      storeLocal(WISHES_STORAGE_KEY, updated);
+      return updated;
+    });
+  };
+
+  const handleAddWish = async (sender: string, message: string) => {
+    const fallbackWish = (): WishMessage => ({
+      id: `custom-${Date.now()}-${Math.random().toString(36).slice(2)}`,
       sender,
       time: 'Baru saja',
       message,
       tone: 'primary',
-    };
-    const updated = [newWish, ...customWishes];
-    setCustomWishes(updated);
-    return storeLocal(WISHES_STORAGE_KEY, updated);
+    });
+
+    if (!supabase) {
+      appendWish(fallbackWish());
+      setWishSyncStatus('fallback');
+      setWishSyncMessage('Supabase belum dikonfigurasi. Ucapan disimpan di perangkat ini.');
+      return false;
+    }
+
+    try {
+      const { data, error } = await supabase
+        .from('wishes')
+        .insert({ sender, message })
+        .select('id, sender, message, created_at')
+        .single();
+
+      if (error || !data) throw error ?? new Error('Supabase returned no wish');
+
+      appendWish(toWishMessage(data as SupabaseWishRow));
+      setWishSyncStatus('connected');
+      setWishSyncMessage('');
+      return true;
+    } catch {
+      appendWish(fallbackWish());
+      setWishSyncStatus('fallback');
+      setWishSyncMessage('Ucapan disimpan di perangkat ini karena Supabase tidak tersedia.');
+      return false;
+    }
   };
+
+  useEffect(() => {
+    if (!supabase) {
+      setWishSyncStatus('fallback');
+      setWishSyncMessage('Supabase belum dikonfigurasi. Ucapan disimpan di perangkat ini.');
+      return;
+    }
+
+    const client = supabase;
+    let active = true;
+    const channel = client
+      .channel('public-wishes')
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'wishes' }, (payload) => {
+        if (!active) return;
+        appendWish(toWishMessage(payload.new as SupabaseWishRow));
+        setWishSyncStatus('connected');
+        setWishSyncMessage('');
+      })
+      .subscribe((status) => {
+        if (!active) return;
+        if (status === 'SUBSCRIBED') {
+          setWishSyncStatus('connected');
+          setWishSyncMessage('');
+        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+          setWishSyncStatus('fallback');
+          setWishSyncMessage('Realtime tidak tersedia. Ucapan baru tetap dapat dikirim.');
+        }
+      });
+
+    const loadWishes = async () => {
+      const { data, error } = await client
+        .from('wishes')
+        .select('id, sender, message, created_at')
+        .order('created_at', { ascending: false });
+
+      if (!active) return;
+      if (error) {
+        setWishSyncStatus('fallback');
+        setWishSyncMessage('Ucapan lokal ditampilkan karena Supabase tidak tersedia.');
+        return;
+      }
+
+      const remoteWishes = (data ?? []).map((row) => toWishMessage(row as SupabaseWishRow));
+      setCustomWishes((current) => {
+        const merged = mergeUniqueWishes(remoteWishes, current);
+        storeLocal(WISHES_STORAGE_KEY, merged);
+        return merged;
+      });
+      setWishSyncStatus('connected');
+      setWishSyncMessage('');
+    };
+
+    void loadWishes();
+    return () => {
+      active = false;
+      void client.removeChannel(channel);
+    };
+  }, []);
 
   useEffect(() => {
     if (!invitationMounted) return;
@@ -155,7 +259,12 @@ export default function App() {
               <PortraitDeckSection />
               <RsvpSection />
               <ClosingBanner />
-              <WishesChatSection wishes={wishes} onAddWish={handleAddWish} />
+              <WishesChatSection
+                wishes={wishes}
+                onAddWish={handleAddWish}
+                syncStatus={wishSyncStatus}
+                syncMessage={wishSyncMessage}
+              />
               <WishToast messages={toastMessages} />
               <ShareMomentsSection />
             </main>

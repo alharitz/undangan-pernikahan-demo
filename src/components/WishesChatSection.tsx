@@ -4,27 +4,41 @@ import { WEDDING, type WishMessage } from '../data/weddingData';
 
 interface WishesChatSectionProps {
   wishes: WishMessage[];
-  onAddWish: (name: string, message: string) => boolean;
+  onAddWish: (name: string, message: string) => boolean | Promise<boolean>;
+  syncStatus?: 'loading' | 'connected' | 'fallback';
+  syncMessage?: string;
 }
 
-export function WishesChatSection({ wishes, onAddWish }: WishesChatSectionProps) {
+export function WishesChatSection({
+  wishes,
+  onAddWish,
+  syncStatus = 'connected',
+  syncMessage = '',
+}: WishesChatSectionProps) {
   const [draft, setDraft] = useLocalDraft('pt_wedding_wish_draft_v1', { name: '', message: '' });
   const { name, message } = draft;
   const [feedback, setFeedback] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const feedRef = useRef<HTMLDivElement>(null);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
     const trimmedName = name.trim();
     const trimmedMsg = message.trim();
     if (!trimmedName || !trimmedMsg) {
       setFeedback('Enter your name and a message to send a wish.');
       return;
     }
-    const saved = onAddWish(trimmedName, trimmedMsg);
-    setDraft({ name: '', message: '' });
-    setFeedback(saved ? 'Your wish was added.' : 'Your wish is visible until this page is closed.');
-    feedRef.current?.scrollTo(0, 0);
+    setIsSubmitting(true);
+    try {
+      const saved = await onAddWish(trimmedName, trimmedMsg);
+      setDraft({ name: '', message: '' });
+      setFeedback(saved ? 'Your wish was added.' : 'Your wish is saved locally on this device.');
+      feedRef.current?.scrollTo(0, 0);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -87,6 +101,12 @@ export function WishesChatSection({ wishes, onAddWish }: WishesChatSectionProps)
               </div>
             </div>
           </header>
+
+          {syncStatus !== 'connected' && (
+            <p role="status" className="bg-surface px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface-variant">
+              {syncStatus === 'loading' ? 'Loading wishes...' : syncMessage}
+            </p>
+          )}
 
           {/* Scrollable Chat Bubble Feed */}
           <div ref={feedRef} className="bg-mosaic-ivory bg-surface-variant/60 h-[440px] md:h-[500px] overflow-y-auto relative p-gutter-md">
@@ -154,9 +174,10 @@ export function WishesChatSection({ wishes, onAddWish }: WishesChatSectionProps)
             />
             <button
               type="submit"
+              disabled={isSubmitting}
               className="bg-primary text-on-primary rounded-full px-gutter-lg py-gutter-xs font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change shrink-0 cursor-pointer"
             >
-              <span>Send</span>
+              <span>{isSubmitting ? 'Sending...' : 'Send'}</span>
             </button>
           </form>
           <p role="status" className="bg-surface px-gutter-md pb-gutter-sm font-label text-label-sm empty:sr-only">

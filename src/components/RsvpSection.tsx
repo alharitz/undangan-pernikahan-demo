@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { readStored, storeLocal } from '../data/localStorage';
+import { supabase } from '../data/supabase';
+import { readRsvpInput } from '../data/rsvps';
 import { useLocalDraft } from '../data/useLocalDraft';
 import { WEDDING } from '../data/weddingData';
 
@@ -21,23 +23,50 @@ export function RsvpSection() {
   });
   const { name, guests, attendance } = draft;
   const [feedback, setFeedback] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const trimmed = name.trim();
-    if (!trimmed) {
-      setFeedback('Enter your name to send an RSVP.');
+    if (isSubmitting) return;
+    const parsed = readRsvpInput(name, guests, attendance);
+    if ('error' in parsed) {
+      setFeedback(parsed.error ?? 'Enter valid RSVP details.');
       return;
     }
     const payload: SavedRsvp = {
-      name: trimmed,
-      guests: attendance === 'yes' ? Number(guests) : 0,
-      attendance,
+      name: parsed.values.name,
+      guests: parsed.values.guest_count,
+      attendance: parsed.values.attendance,
     };
-    setSubmitted(payload);
-    setFeedback(storeLocal(RSVP_STORAGE_KEY, payload)
-      ? 'Your response is saved on this device.'
-      : 'Your response is available until this page is closed.');
+
+    setIsSubmitting(true);
+    setSubmitted(null);
+    try {
+      if (!supabase) {
+        throw new Error('Supabase is not configured');
+      }
+
+      const { error } = await supabase.from('rsvps').insert({
+        name: payload.name,
+        guest_count: payload.guests,
+        attendance: payload.attendance,
+      });
+      if (error) throw error;
+
+      setSubmitted(payload);
+      setFeedback('Thank you. Your RSVP has been sent.');
+      storeLocal(RSVP_STORAGE_KEY, payload);
+    } catch {
+      setFeedback(storeLocal(RSVP_DRAFT_KEY, {
+        name: payload.name,
+        guests,
+        attendance: payload.attendance,
+      })
+        ? 'We could not reach the RSVP service. Your response is saved as a local draft.'
+        : 'We could not reach the RSVP service. Keep this page open and try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -103,6 +132,7 @@ export function RsvpSection() {
               type="text"
               name="name"
               required
+              maxLength={120}
               value={name}
               onChange={(e) => setDraft({ ...draft, name: e.target.value })}
               placeholder="Your full name"
@@ -155,9 +185,10 @@ export function RsvpSection() {
 
           <button
             type="submit"
+            disabled={isSubmitting}
             className="w-full bg-secondary text-on-secondary rounded-sm px-gutter-lg py-gutter-sm font-label text-label-lg hover:bg-primary transition-colors duration-state-change cursor-pointer"
           >
-            <span>Send RSVP</span>
+            <span>{isSubmitting ? 'Sending...' : 'Send RSVP'}</span>
           </button>
 
           <div className="font-label text-label-sm text-on-tertiary text-center empty:sr-only" role="status">
